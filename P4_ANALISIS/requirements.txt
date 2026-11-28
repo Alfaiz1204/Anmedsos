@@ -1,0 +1,18 @@
+# Lingkungan analisis (conda env "tf-gpu-38", Python 3.8.20).
+# Versi di bawah adalah yang benar-benar dipakai menghasilkan angka di laporan.
+# torch dipasang dengan dukungan CUDA 11.8:
+#   pip install torch==2.4.1 --index-url https://download.pytorch.org/whl/cu118
+pandas==2.0.3
+numpy==1.24.4
+scipy==1.10.1
+networkx==3.0
+matplotlib==3.7.5
+statsmodels==0.14.1
+scikit-learn==1.3.2
+torch==2.4.1
+transformers==4.46.3
+openpyxl==3.1.5
+pillow==10.2.0
+ipykernel==6.29.5
+nbformat==5.10.4
+nbclient==0.10.1

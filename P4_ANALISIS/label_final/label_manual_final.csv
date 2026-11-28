@@ -1,0 +1,423 @@
+﻿no,kunci,tujuan,label_manual,teks_asli_dibaca,catatan
+1,8921f814a7fd58af,seri,negatif,True,sindiran ke klaim KADIN
+2,8017386aff763ecb,validasi,netral,False,laporan data indeks
+3,a8593db2a48e61c3,seri,netral,True,rencana TP tanpa penilaian tegas
+4,ddf5ff63d005b703,validasi,netral,True,curhat ringan
+5,02daaec20c453df2,validasi,netral,True,komentar santai
+6,413be3b2a34c538d,seri,netral,True,hiburan
+7,7c1f51317f6eebb4,seri,netral,True,reflektif
+8,80afe0ad0d2976c7,seri,netral,True,emoji saja
+9,1d6511972932c914,seri,negatif,True,"keluhan ""Ya Allah"""
+10,4126c9e9349d8ad5,seri,netral,True,kiasan
+11,3ebf21fb83ba51ad,seri,netral,True,pernyataan pembanding
+12,57f65c18a744e888,seri,positif,True,memuji
+13,38072861e5d23c06,validasi,positif,True,berterima kasih
+14,547813ddcfba2ba5,seri,positif,True,skenario pantulan
+15,29c2e0d175cad78a,validasi,negatif,True,nyangkut
+16,5a9788a25ce22d2a,validasi,netral,True,informasi
+17,03839b1536b09703,seri,netral,True,heran
+18,ec07c660b6f6bd08,seri,netral,True,komentar
+19,bfcc69c763c0cbc2,seri,positif,True,memuji
+20,da4fe70e9781c662,seri,netral,True,tips
+21,b6783bffeb05e6d8,seri,positif,True,menyetujui
+22,dec318fb776c7f97,seri,netral,True,analisis singkat
+23,83d71e22a14a86a1,validasi,netral,True,info
+24,d6e8a236786e91fc,seri,positif,True,setuju
+25,2fea1825fc708181,seri,positif,True,strategi
+26,2c0c848570d7e16b,validasi,netral,False,data kinerja
+27,310b3c04e2711639,seri,netral,True,jawaban singkat
+28,5cdb583ce11043ec,validasi,netral,False,laporan data
+29,fff63da131aaf0d6,seri,netral,True,perbandingan
+30,4a238924a07687c8,seri,netral,True,empati
+31,1c448926377e0a28,validasi,netral,True,opini
+32,6f702492e92be8f5,seri,netral,True,skeptis ringan
+33,c6296e80b903f335,seri,netral,True,info
+34,b9b787fac79b0910,seri,negatif,False,proyeksi downside
+35,dddcf1d1caf380a4,validasi,netral,True,kritik ringan
+36,b154c2f8ef6f8393,seri,positif,True,ajakan beli
+37,cf80dd71175d554a,seri,positif,True,optimis
+38,24a601befd20f53e,seri,netral,True,strategi
+39,9de26e67feb1aa10,seri,negatif,True,kritik BREN
+40,f960c6332b4abe4f,seri,positif,False,membela pemerintah
+41,450b613b7d45fdf3,seri,positif,True,hiburan positif
+42,46a111d2221e082e,seri,netral,True,reaksi
+43,7c35774aa5fcd04f,validasi,negatif,False,menyindir
+44,201528000f11a7b1,seri,positif,False,membela kebijakan
+45,6d2e504e8cdbc50f,seri,netral,True,reaksi
+46,9feed8477ae1b1f3,validasi,negatif,True,"miris, diperas"
+47,8ad1951c97c9b6c1,seri,positif,True,rencana beli
+48,3ab396d1baba8b4f,validasi,negatif,False,negeri para mafia
+49,4bd1c185f7327f31,validasi,netral,True,permintaan link
+50,0e72ff34ecc84bf4,seri,netral,True,reaksi
+51,4a030318ab254c05,seri,negatif,True,chart jelek
+52,b8fb1518aa8d8d8c,validasi,netral,True,sapaan
+53,002a088e6f4500ef,seri,netral,True,amin
+54,10bd335a7e62dd9a,seri,netral,False,penjelasan
+55,38d468f87dbd5390,validasi,netral,False,bantah hoaks + tenang
+56,165e7cec55c51af9,validasi,negatif,False,kritik keras
+57,22bf05af8a7cc197,validasi,netral,True,menunggu
+58,d0a59cceaafa41aa,validasi,netral,False,info
+59,49ac7253c3c95e92,seri,negatif,True,sindiran standalone
+60,4c886ec873659b2a,seri,netral,True,gurauan
+61,9571a42626775702,validasi,negatif,True,pertanyaan mengkritik
+62,60687967ae74b61d,seri,netral,True,geli
+63,1631e56946ebf159,seri,netral,True,info
+64,6e34ea5f30be85fa,validasi,netral,False,pertanyaan
+65,a56170c11e065441,seri,netral,True,gurauan
+66,9fbbcad1af09a7a8,validasi,negatif,True,kritik pidato
+67,fa8ad9e14a8169a7,seri,positif,False,IHSG terbang
+68,28c6a6d43511335f,seri,negatif,True,ndasmu
+69,a692a5c567bfb53a,seri,netral,True,komentar
+70,24266346b9f5f12a,validasi,negatif,True,apes
+71,781aab9f0856a0f2,seri,netral,True,kelakar
+72,d5c7d27891f22787,validasi,positif,False,sentimen positif eksplisit
+73,18ccac34fbf760c1,validasi,negatif,False,kritik
+74,743f815ac1407433,validasi,negatif,False,kritik pemerintah
+75,1401bfe3a25ed568,seri,netral,False,data laba
+76,2b5f241cbafdcd3c,seri,netral,True,komentar harga
+77,32241f95643f25b7,validasi,netral,True,opini
+78,568892e0f4bd2df5,seri,netral,True,kritik ringan
+79,1af6e1be01be4034,validasi,negatif,True,skeptis
+80,83ea045c9e58e0f0,validasi,netral,True,usulan
+81,315b2bc35056dc01,seri,positif,True,good
+82,2ff8ae5a7e43cdf6,validasi,positif,True,memuji strategi
+83,157a9d0755de1ac3,seri,negatif,True,junam + sindiran
+84,104a654527e85dba,seri,netral,True,kelakar
+85,3ae88fb326de720a,seri,netral,True,rencana keluar
+86,7bff202c4f7f2d7a,seri,netral,True,sarkasme ringan
+87,1fe8e5d9f355be8c,seri,netral,True,jawaban singkat
+88,4e5733644380b6a8,seri,netral,True,kelakar
+89,0b00bdb72c0aa919,validasi,netral,True,tertawa
+90,33f7ef143e97b7ad,validasi,negatif,False,nyangkut
+91,7c514be5708c75f1,validasi,negatif,False,kritik pemerintah
+92,8f4923ec3dbc37ad,seri,netral,True,sindiran ringan
+93,ebce72bd3db5d86d,seri,negatif,True,kerja yang bener
+94,c3ce60e78ed62d2e,seri,netral,True,skenario teknikal
+95,c89fcd7e80e1f07a,seri,positif,True,IHSG 8k
+96,00fae3cbc26c59e3,seri,netral,True,kelakar
+97,2ab8df22c00ed793,seri,netral,False,afirmasi
+98,c4f204cd20fbad10,validasi,netral,False,analisis
+99,f7c402dfcd546039,validasi,netral,False,bantah hoaks
+100,5782a2c6e09cd0a2,validasi,negatif,True,imigran maling
+101,f9eee3f82982e153,seri,netral,True,imbauan
+102,1010ece40206bb01,seri,netral,True,perbandingan
+103,369bb4488f2f8549,validasi,negatif,True,nyangkut
+104,eca40db82657cfc7,seri,netral,True,reaksi
+105,86e041502f73d90f,validasi,netral,False,sindiran
+106,00aa60ee0eed0101,seri,netral,True,saran
+107,106a7924949e6271,seri,netral,True,komentar
+108,2fd145e5da3305c5,validasi,netral,True,curiga ringan
+109,3624f50497b8a681,seri,positif,True,mendorong
+110,c2d9126d101b7b7a,seri,negatif,True,overvalued
+111,928664bbe8b983c4,seri,netral,True,komentar
+112,392f622efc847483,seri,netral,True,komentar
+113,6b1b56f18d915132,seri,netral,False,edukasi
+114,72d8c36949513501,validasi,positif,False,good points
+115,a330cb6cff4899e5,validasi,positif,True,prediksi hijau
+116,79c360c5cc5d3edd,seri,netral,True,harapan
+117,593b8538be08f873,validasi,negatif,True,menyindir
+118,49d12631808b2dec,validasi,netral,True,komentar
+119,edbba39cb070f4a7,validasi,netral,True,sebut nama
+120,19870ed0d03a62b4,seri,netral,True,kelakar
+121,028b4123309df15c,seri,netral,False,beda pandangan
+122,c0a073cceeb0eaa6,seri,negatif,True,kritik
+123,aad48476142cb3e3,validasi,netral,True,jawaban
+124,6630ddd7bd237698,seri,netral,True,imbauan
+125,5fbfbd1f889c6339,seri,netral,True,teknikal
+126,e8223f81d43c7ef6,validasi,negatif,True,prediksi merah
+127,1b6eed397c43c853,seri,positif,False,argumen value
+128,8304cddc2f33eed1,seri,netral,False,motivasi
+129,b184c9f374ecd0a7,validasi,negatif,True,daya beli lemah
+130,72f8951df2831db9,seri,netral,True,aman-kan duit
+131,6dc2de7c6eb5092e,seri,negatif,True,skeptis
+132,6789f289bc63e3f8,validasi,negatif,True,kritik
+133,ff5e172e22fd9c38,seri,positif,False,membela
+134,84d5caec1af3229f,seri,positif,False,peluang valuasi
+135,93730f3a6c12a469,seri,netral,True,menyabarkan
+136,337e5ce4878e7401,validasi,netral,True,reaksi
+137,67fe5c968c799e7f,validasi,negatif,True,sindiran aturan
+138,c8ca5d2ff6c686ef,seri,netral,True,harapan
+139,8ecfeba2f03d2abb,seri,netral,True,doa
+140,3b68e400dfe6a941,validasi,negatif,True,kritik
+141,69d177b9dfb874eb,seri,netral,True,bantah hoaks
+142,ace61a345b3bea7f,seri,netral,True,kelakar
+143,b937fd308b2ab4b7,seri,positif,True,mendorong
+144,94035cadde1aa45f,seri,netral,True,komentar
+145,ada35c5e69a4d848,seri,netral,True,keheranan
+146,4d9959337064423e,seri,netral,False,kilas balik
+147,ab62ac9ec40b1363,seri,positif,True,ajakan serok
+148,9ae3151be6c8fc36,seri,netral,True,koreksi info
+149,41bb924bdd91b60f,seri,positif,False,saran optimis
+150,c7bd3c308ad5cca0,seri,netral,False,uraian faktor
+151,7511e4d10abae7cb,seri,netral,True,analogi
+152,d4ab9772e337bc9f,seri,netral,True,singkatan
+153,ef9ace891dd7728e,seri,netral,False,candaan
+154,de841d5f12bdafe7,seri,positif,True,menyetujui
+155,53b0afd680afb303,validasi,netral,True,slogan
+156,5433b8bc73449b20,validasi,netral,False,emoji
+157,0ea3abdecf66ccff,validasi,netral,True,info
+158,f472d083a9e28ba5,validasi,netral,True,data harga
+159,414eed7185076c9e,validasi,positif,False,prospek naik
+160,2f51b0ac0392ce98,validasi,positif,False,ajakan serok
+161,2289d95ae413a651,seri,netral,True,kelakar
+162,823a0d82360a2215,seri,netral,True,sindiran ringan
+163,aecb86c870e695bf,validasi,negatif,False,rungkad
+164,ab3ae4e2f452e6b1,seri,netral,True,kelakar
+165,d562f6ef76dd6dca,seri,netral,True,usulan
+166,d57ff3ef09b6c919,validasi,netral,True,keluhan ringan
+167,357caa679ffbce72,seri,positif,True,kinclong
+168,6ba429377c27f790,seri,netral,True,prediksi
+169,2e2f8fb2169835b4,validasi,netral,True,pertanyaan
+170,c07b35b986b33f6c,seri,netral,True,cerita
+171,00fc3b8687b8795d,seri,negatif,True,target turun
+172,68e9f74a65bb166e,validasi,negatif,False,kritik
+173,a3ba1e5e7a81a070,validasi,netral,True,usulan
+174,953d75eaafa957ce,seri,netral,True,relatable
+175,8e408593b8506ef0,seri,netral,True,kelakar
+176,072423dc70d2e9e0,seri,netral,True,kutipan
+177,d2356ebd0a48df98,seri,netral,True,info
+178,60372feb3b2e7769,seri,netral,True,komentar
+179,4c5f6a08f4850895,seri,positif,False,membela
+180,1b9e6bafe1ea4889,validasi,positif,True,memuji
+181,aa0d9ee4878a7731,validasi,positif,True,aksi beli
+182,9bcd34ce4d5e4ccb,seri,netral,True,dugaan
+183,b2a99efec40924ec,validasi,negatif,False,kesal
+184,de83a6d1c3679aff,seri,netral,True,komentar
+185,ea747e4ae71bab92,seri,netral,True,imbauan
+186,66bfa05d9ae91a52,validasi,negatif,True,sindiran
+187,1753601da733546a,validasi,netral,True,bantah hoaks
+188,5450a20ee63f4cb5,seri,netral,False,ramalan
+189,d4d0dd4b0457c918,seri,positif,True,ajakan borong
+190,9810916b444537be,seri,positif,True,aman + dividen
+191,bca390e44a77b1a2,seri,positif,True,terima kasih
+192,896a8b1c2775acb2,seri,netral,True,harapan
+193,008ea187a5e20726,seri,netral,True,reaksi
+194,55516d7663259a51,seri,netral,True,menunggu
+195,3ddff9554df2cb91,seri,netral,True,klarifikasi
+196,d6cc806c0e24ebef,seri,negatif,True,kritik pajak daerah
+197,7816908d61fb26ed,seri,netral,True,kelakar
+198,58a9b916718947c8,seri,netral,False,hiburan
+199,85340b65930cfc95,seri,netral,True,kelakar
+200,5b7958f708eb9040,validasi,netral,True,paham
+201,43fc8c73800730cd,validasi,netral,True,umpatan ringan
+202,5b6b6689410ed328,seri,netral,False,campuran
+203,1b52912a41ab7427,validasi,netral,True,peringatan bercanda
+204,3c81a9e1c17b36fe,seri,positif,True,all in
+205,142bc23249db4ea0,seri,negatif,False,kritik
+206,22ef04b150fd6156,seri,positif,True,asik
+207,86031742e190878b,seri,netral,True,jawaban
+208,76d35d9d0ea02dcc,seri,netral,False,logika setuju
+209,d95c52603f087abf,seri,netral,True,reaksi
+210,c2aab68baf8f11ea,seri,netral,True,reaksi
+211,af4ab9cbdb93f222,seri,netral,True,perbandingan
+212,3c0703d6ed43c448,seri,netral,True,reaksi
+213,5a06c489a48840ee,validasi,netral,False,laporan berita
+214,b985045656a4c11b,validasi,netral,False,pertanyaan
+215,eb03c34c7b14d618,seri,positif,True,memuji prediksi
+216,efcad70382a7ad55,seri,netral,True,komentar
+217,e8c60de315291a40,validasi,negatif,True,ingin turun
+218,f30cf28e00e57367,seri,netral,True,reaksi
+219,788f57e33750b03c,seri,positif,True,memuji
+220,8939efdbe10c754a,seri,netral,True,kelakar
+221,c7a711f07d8b8084,validasi,negatif,True,ketimpangan
+222,51f235356a7de7e1,seri,netral,True,posisi
+223,d1b506fac8cf1b95,validasi,netral,True,pertanyaan
+224,d16f1a2cbab28bf7,seri,negatif,True,banyak ARB
+225,db89d88629fdf9ee,seri,netral,True,pilihan
+226,6a3c43debaf49298,validasi,negatif,True,dikorbankan
+227,e6f7a7c4e0346ce9,validasi,netral,True,pertanyaan
+228,4a9a380f6815afc9,validasi,netral,True,support
+229,5d1e741e5e4ac08c,validasi,netral,True,permintaan
+230,afa82348f8538341,seri,netral,True,tertawa
+231,c0f12d5c23ec60a7,validasi,netral,True,info
+232,41bbdf669050a0eb,validasi,netral,True,info
+233,1b57b0409d3f8ad1,validasi,positif,True,masih untung
+234,0bfbf35747690fe3,validasi,netral,True,pertanyaan
+235,7ad794c03e25690e,seri,netral,False,imbang
+236,230333b09b97ddc3,seri,netral,True,saran
+237,088f851ac6a9c25c,seri,positif,True,memuji penjelasan
+238,3520a6a4a67f72c3,validasi,netral,True,kelakar
+239,b1797c3d389c9867,seri,netral,True,renungan
+240,f5e41e25e5fae962,seri,netral,True,candaan
+241,6be0dd51c2875e60,seri,netral,True,kelakar
+242,abeaef00af2dcc93,seri,netral,False,data
+243,f705352dc0a5852c,seri,netral,False,instruksi
+244,aa6526bbbd0bd723,validasi,negatif,False,kritik
+245,7f753d3315b1f16f,validasi,netral,True,menunggu
+246,e4b9ad14976cbc41,validasi,netral,True,komentar
+247,70c79bbfc68d51fd,seri,netral,False,rekap
+248,ca2d611a3597c98f,validasi,netral,True,pertanyaan
+249,8bd56e67c9235f0b,validasi,netral,True,pertanyaan
+250,55ec7f42355aa136,validasi,positif,True,antusias
+251,908aee3a19de5e82,validasi,netral,False,info
+252,daf8ba3feca68b48,seri,netral,True,perumpamaan
+253,7841192d1a8c8535,validasi,netral,True,pertanyaan
+254,f757a7fad1f9a7dc,seri,netral,True,menuduh ringan
+255,992a71a724a2b33c,seri,netral,True,geli
+256,31dfa4f4e1c0df83,validasi,negatif,True,korupsi
+257,80671e3484787d3b,seri,netral,False,campuran
+258,bffbd991066718c7,seri,positif,True,setuju
+259,dae5edd765ead3c3,seri,netral,True,menunggu
+260,6e5c6a51e99666c3,seri,netral,True,usul audit
+261,7547a86843cf519b,seri,netral,True,pertanyaan
+262,d5627deff8191d72,seri,netral,True,komentar
+263,302c6c8ebc8880de,validasi,netral,True,teknikal
+264,4d0acf799c3ac378,validasi,netral,True,reaksi
+265,79d2d1a992215c91,seri,netral,True,sindiran ringan
+266,8a1c066842a1c8dd,validasi,netral,False,poin-poin
+267,65ebdba78ffde64f,seri,positif,True,membela pasar RI
+268,200655276363fbe7,validasi,netral,False,berita
+269,7d5299824e785c64,seri,netral,True,kelakar
+270,fc8caa5df5ca776e,validasi,netral,True,komentar
+271,29c13d5b1ce39967,seri,netral,True,heran
+272,ca7d0f06ccb83535,validasi,netral,False,data
+273,3a0fc1fa943133c6,seri,netral,True,kelakar
+274,4eb7477eca3ff8bd,seri,netral,True,sindiran ringan
+275,e84c1ae6997b6785,seri,netral,True,candaan
+276,b1ed16087a9d47fd,seri,negatif,True,jurang belum kelihatan
+277,958072f856cac5cc,seri,netral,True,opini
+278,089892effbf8ac8d,seri,netral,True,komentar
+279,21df7556080cd11f,seri,netral,True,jawaban
+280,1b4126feaadf1589,seri,netral,True,nasihat
+281,a26d43a61d0a35f7,seri,netral,False,setuju bersyarat
+282,84fba5355a901d33,seri,positif,False,membela
+283,f0ab6de2d2cbfe06,validasi,positif,False,membela
+284,3236dccaac30ab2b,validasi,netral,True,komentar
+285,d2d37e099d0fe54a,seri,netral,True,info
+286,5860d9ca49722802,seri,netral,True,kelakar
+287,2de2192a6e29f89d,seri,netral,False,berita
+288,df982ce8e89df79d,seri,netral,False,dialog lucu
+289,6af91195244254e4,validasi,negatif,True,kritik ormas
+290,f1324f98d3a9da7f,validasi,netral,True,harapan
+291,ab91bddfc779d871,seri,positif,True,top up
+292,27917b090b538541,seri,negatif,True,kepentingan habis
+293,6e08865054f62091,validasi,netral,True,informasi baru
+294,c53b890e03bf168c,seri,netral,True,kelakar
+295,38b58fbda8bd047d,validasi,netral,False,data
+296,f50edc45e1124b8a,seri,negatif,True,target turun
+297,848f139341611f3f,validasi,netral,True,umpatan ringan
+298,00b6ed7c28e450b5,seri,positif,True,realisasi profit
+299,f6752a64a14f4fdb,seri,netral,True,strategi
+300,7e57d493d76a37a6,validasi,netral,True,emoji
+301,5fa1b88edf2bcecd,seri,negatif,True,ngeri
+302,d5ef7e53e920fa00,seri,netral,True,kelakar
+303,279f92a9e9a26583,validasi,netral,False,sindiran
+304,cab2425bd811e837,seri,positif,True,setuju
+305,a535f827a79109fd,seri,netral,True,menunggu
+306,5ccfeaf94989696c,seri,netral,True,analogi
+307,ade38046afd0f163,validasi,netral,True,dukungan
+308,cdabace72de819e5,seri,netral,True,menunggu
+309,37b433f5a06f331e,seri,netral,True,kelakar
+310,2ba4507a1fec1c5f,seri,positif,False,anggapan bottom
+311,200d12990a772ddd,seri,negatif,True,nyinyir
+312,fedacaca2443d91f,seri,netral,True,tertawa
+313,c0b3af624a8356a1,seri,netral,True,kiasan
+314,168401357418f47f,validasi,negatif,True,digoreng
+315,1a3bee15fb74289b,seri,positif,True,membela
+316,25d16224c6f4f0b4,validasi,netral,True,ikut
+317,d9bfd4d6339f9c7e,seri,netral,True,penilaian seimbang
+318,f7560740ef3db91c,seri,netral,True,saran hold
+319,93c813de8c50fe46,validasi,negatif,True,kritik pajak
+320,97c3f04943af602d,seri,positif,True,setuju
+321,92750b0e14c322d5,validasi,negatif,True,menuduh bohong
+322,81d4d935e51fd442,seri,netral,True,komentar
+323,3895704d7542a059,seri,netral,False,sindiran
+324,7f29ebc421bc2252,seri,netral,False,pendapat
+325,7a5d9ff806171a67,seri,negatif,True,mock IHSG
+326,0352af13c1e9bd6e,seri,netral,True,julukan
+327,58bf2fd2dfdccb6d,validasi,netral,True,komentar
+328,399b8cc8f66409f5,seri,netral,True,usulan
+329,d630bf3267b3a6de,validasi,netral,True,komentar
+330,0c2ae21cb0715404,seri,negatif,True,ambles
+331,93afa0d21f95b62f,seri,netral,True,umpatan
+332,2562cebea480ee72,seri,netral,True,candaan
+333,92e70801f6fb518c,validasi,netral,True,tertawa
+334,525c374df816d5aa,validasi,netral,True,pertanyaan
+335,ce5f1d590c7b04ca,seri,netral,False,harapan
+336,c5d645f51862d87f,validasi,positif,True,harapan bersih
+337,7cab40bd73b68509,validasi,negatif,True,kritik
+338,13322ee5c90e4664,validasi,netral,True,pertanyaan
+339,dd9b0fe522b96c2e,seri,netral,True,pendapat
+340,c58812b16168fd4c,seri,netral,True,candaan
+341,c983ad69b249264b,seri,netral,True,perbandingan
+342,7355150a65ec0723,validasi,netral,True,imbauan
+343,d7d1d2c2c1454f06,validasi,negatif,True,lari dari masalah
+344,efcccebd31ada780,seri,positif,True,gaskan
+345,bd505b9012ecf89d,validasi,netral,False,info
+346,9a169688c923a5a5,validasi,negatif,True,kritik
+347,1e2f957a4a2ba835,validasi,netral,False,usulan
+348,ffd3e5da464d14b7,seri,netral,True,penyeimbang
+349,c154500902964626,seri,netral,True,komentar
+350,96b3d038fabdb608,seri,netral,True,opini
+351,29a1f5a877b680b1,seri,negatif,True,lebih dalam
+352,ce91f0e4b8f28ff3,seri,netral,True,peringatan
+353,b4100af15f166954,seri,netral,True,skenario
+354,a84c3e3136436c98,validasi,positif,False,rekomendasi buy
+355,f719d13c5bc4501e,seri,netral,False,komentar
+356,60d37482abc419b6,seri,netral,False,teknikal
+357,2edf552712820202,seri,netral,False,data asing
+358,006108649db2f237,seri,positif,True,IHSG 10k
+359,2c82a1996da503cb,seri,netral,True,setuju
+360,4b5ee509e29e8382,seri,netral,False,candaan
+361,c4cd96a9c0486ea8,seri,netral,True,klarifikasi
+362,2051068a27ce3443,seri,netral,True,opini
+363,f994a10d3a264569,seri,netral,False,usulan
+364,55333b946773c9dd,seri,netral,True,antisipasi
+365,ac59194f0b5cd546,validasi,netral,True,opini
+366,2ec63ee85460f820,seri,netral,True,cerita
+367,9f75714f3ef7c02f,validasi,netral,False,heran
+368,f9ab8aac06d4cc2d,seri,netral,False,kelakar
+369,dfc4c153a080e53f,seri,netral,True,klaim target
+370,0ae49f34ce8ffb59,seri,netral,True,skeptis
+371,ce17ecb7beb2367a,validasi,negatif,True,kritik keras
+372,53f0da455690bd52,seri,positif,True,membela
+373,142bc6a543c1193f,validasi,netral,True,opini
+374,9bcb42f2509be1c4,seri,netral,True,cerita
+375,3370e125e8b8bda4,validasi,positif,True,naik lagi
+376,7537b5ff48282b7b,validasi,netral,True,imbang
+377,7e22ada3f935d3bf,seri,netral,True,reaksi
+378,aef8f440c0925e2f,validasi,netral,False,info
+379,e053716a2ac78ae6,validasi,netral,True,pertanyaan
+380,a1987686a768087d,validasi,netral,True,koreksi
+381,ea33de655c4a0f00,seri,netral,True,candaan
+382,2fc1d1d2cd457c72,seri,netral,True,kelakar
+383,77ff6883879818ce,validasi,netral,True,pertanyaan
+384,2caa0604e173bb60,seri,netral,False,analisis bola
+385,a6e4727ce6ff633f,seri,netral,True,reaksi
+386,b3f70d4cb6fde945,seri,netral,True,analogi
+387,b020af73071624fa,validasi,netral,True,tertawa
+388,b20cd6a6f7152183,seri,netral,True,reaksi
+389,a07372b1849c68a8,seri,netral,True,kelakar
+390,35548ac268d3a62e,seri,netral,True,setuju analogi
+391,2c60ea27ccc16b04,seri,netral,True,data harga
+392,36c9d964296a47b9,validasi,netral,False,diskusi
+393,db90e01c118ac7f4,seri,netral,True,tertawa
+394,f0a5899f6966627a,seri,positif,True,memuji hoki
+395,12ea9397c937e48f,seri,netral,True,cerita
+396,ac5ca37e974cb5a8,validasi,netral,True,jawaban
+397,969e94ca519f84cd,seri,positif,True,avg down + hold
+398,472ce852bfb64cd1,validasi,netral,False,kelakar
+399,b4d6fd45b1a4bfaa,seri,netral,True,kelakar
+400,252f1fa3207f2610,validasi,negatif,False,bobrok
+401,05ed1968db656c3b,validasi,negatif,False,dampak negatif
+402,9af240734e2236d7,validasi,negatif,True,negara preman
+403,f68bef2e425293f7,seri,netral,True,kelakar
+404,838b377a15e2108b,validasi,negatif,False,bang-sat
+405,8d92f94cc90c4858,seri,netral,False,dukungan
+406,7bd3c64da7eebef6,seri,netral,True,kelakar
+407,8ecdefc77ed78e55,seri,netral,True,komentar
+408,12ae142b0e230d8c,validasi,negatif,True,drop + sideways
+409,5eef13e2acbf0b9c,seri,positif,False,membela
+410,14e5b3ad52bf92b2,validasi,negatif,True,pecundang
+411,520df8dce2b503b8,seri,netral,True,asumsi
+412,2c21fd0c50683607,validasi,netral,True,iri ringan
+413,cacfe6b2e384d883,seri,positif,False,membela
+414,75fda1fb77e687d1,seri,netral,True,imbauan
+415,de70cbb2bb6601a5,validasi,positif,False,rencana cicil
+416,10d8680588d1f348,seri,netral,True,pertanyaan
+417,b3a372d2b72c8515,seri,netral,False,teknikal
+418,3f8cb7dca9492775,seri,netral,False,berita
+419,65e2fd480770a04b,seri,netral,True,cerita
+420,ffe713eff94b84c7,seri,netral,True,usulan
+421,04579d15482dddba,validasi,netral,True,komentar
+422,5fe3c41602bb9dd4,seri,netral,True,pertanyaan

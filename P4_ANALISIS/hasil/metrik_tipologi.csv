@@ -1,0 +1,13 @@
+﻿metrik,nilai
+porsi_berderajat_1,0.7762
+resiprositas,0.1318
+pangsa_derajat_masuk_teratas,0.3460
+pangsa_10pct_teratas,0.9545
+kepadatan,0.000207
+klasterisasi_rata2,0.0482
+sisi_dalam_komunitas,"7,203"
+sisi_antar_komunitas,"1,527"
+indeks_EI,-0.6502
+porsi_terisolasi,0.0355
+jumlah_komunitas,130
+modularitas_Q,0.6907
