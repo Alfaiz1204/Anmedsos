@@ -1,7 +1,7 @@
 # P3_X — Scraping percakapan saham di X
 
 Mengambil unggahan bertema saham dan seluruh pohon balasannya dari X, lalu
-menyimpannya sebagai dua CSV data mentah di folder `Proyek/`. Semua analisis
+menyimpannya sebagai dua CSV data mentah di folder akar proyek. Semua analisis
 sesudahnya ada di `P4_ANALISIS/`.
 
 ## Persiapan
@@ -28,7 +28,7 @@ Cookie setara kredensial akun penuh: jangan dibagikan atau dikumpulkan.
 
 ```bash
 python P3_X/scrape_x_saham.py
-# -> x_saham_posts_3months.csv, x_saham_replies_3months.csv (di folder Proyek)
+# -> x_saham_posts_3months.csv, x_saham_replies_3months.csv (di folder akar proyek)
 ```
 
 Kemajuan disimpan di `P3_X/.cache_x/replies.jsonl`. Kalau proses terputus karena

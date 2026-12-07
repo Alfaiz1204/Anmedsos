@@ -19,7 +19,7 @@ voting tiga LLM sebagai atribut node.
 | `FinalProject_Anmedsos_kelompok 8_2026Ganjil_source_code.zip` | paket source code untuk dikumpulkan (tanpa data dan kredensial) |
 | `Diagram Arsitektur Sistem.drawio` | sumber diagram arsitektur (Gambar 3.1 di laporan memakai versi PNG terbaru) |
 | `Draft RPS.pdf` | RPS mata kuliah, termasuk rubrik penilaian final project |
-| `arsip/` | kode, data, dan draf lama yang tidak lagi dipakai, beserta alasannya (`arsip/README.md`) |
+| `arsip/` | **tidak disertakan** di folder ini. Kode dan draf lama tidak diperlukan untuk menjalankan ulang hasil akhir. |
 
 ## Menjalankan ulang
 
@@ -27,13 +27,18 @@ Urutan lengkap, perintah, waktu, dan lingkungan Python ada di
 `P4_ANALISIS/README.md` bagian 1–2. Singkatnya:
 
 ```bash
-# dari folder Proyek, lingkungan analisis (conda env tf-gpu-38)
+# dari folder akar proyek (folder README ini), lingkungan analisis (conda env tf-gpu-38)
 python P4_ANALISIS/label_final/gabung_label.py
 python P4_ANALISIS/label_final/kumpulkan_label_model.py
 python P4_ANALISIS/label_final/latih_indobert.py
 #   lalu jalankan notebook P4_ANALISIS/uji fleiss kappa.ipynb dan B_analisis.ipynb
 
+# tipe aktor (RQ4): isi kolom diperiksa di lembar, lalu
+python P4_ANALISIS/tipe_aktor/tipe_aktor.py gabung
+
 # lingkungan alat (Python 3.10+)
+python P4_ANALISIS/laporan/siapkan_gephi.py   # GEXF siap render untuk Gambar 4.1
+#   ekspor PNG dari Gephi, lihat P4_ANALISIS/README.md bagian 1a
 python P4_ANALISIS/laporan/susun.py
 ```
 

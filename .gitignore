@@ -1,0 +1,28 @@
+# Kredensial akun X: setara kata sandi, jangan pernah di-commit
+P3_X/cookies.json
+
+# Cache scraping (dapat dibuat ulang, berisi data mentah)
+P3_X/.cache_x/
+
+# Bobot model IndoBERT (± 500 MB, melebihi batas 100 MB GitHub);
+# dibuat ulang dengan P4_ANALISIS/label_final/latih_indobert.py
+P4_ANALISIS/hasil/indobert/model/
+
+# Data mentah dan teks lengkap hasil scraping (berisi nama akun dan isi cuitan);
+# tidak dibagikan, sama seperti paket source code yang dikumpulkan
+x_saham_posts_3months.csv
+x_saham_replies_3months.csv
+label_llm_v3/*.jsonl
+label_llm_v3/unit_teks.csv
+label_llm_v3/label_voting.csv
+label_llm_v3/seri_manual.csv
+P4_ANALISIS/hasil/posts_sentimen.csv
+P4_ANALISIS/hasil/replies_sentimen.csv
+P4_ANALISIS/hasil/replies_sentimen.sebelum_label_final.csv
+P4_ANALISIS/label_final/label_semua_model_*.csv
+
+# Berkas sementara Office, Python, dan Jupyter
+~$*
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

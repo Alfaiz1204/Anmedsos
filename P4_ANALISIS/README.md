@@ -21,12 +21,48 @@ sentralitas, uji statistik, gambar, dan penyusunan laporan Bab I–V.
 | 6 | Uji Fleiss' kappa | jalankan `uji fleiss kappa.ipynb` | ± 1 menit | `hasil/uji_fleiss_kappa.xlsx` | — |
 | 7 | Fine-tune IndoBERT + pembanding | `python P4_ANALISIS/label_final/latih_indobert.py` | ± 8 menit (GPU 6 GB) | `hasil/indobert/` | — |
 | 8 | Graf, sentralitas, statistik, gambar | jalankan `B_analisis.ipynb` | ± 11 menit | `hasil/*.gexf`, tabel, gambar 1–5 | — |
-| 9 | Tipe aktor 50 akun teratas | `tipe_aktor/tipe_aktor.py buat`, isi lembar, lalu `gabung`, ulangi langkah 8 | ± 45 menit | `hasil/peringkat_top50.csv`, `hasil/rekap_tipe_aktor.csv` | **ya** (belum selesai) |
-| 10 | Gambar jaringan resolusi penuh | buka `hasil/graf_balasan.gexf` di Gephi | ± 30 menit | gambar untuk Bab IV | **ya** |
+| 9 | Tipe aktor 50 akun teratas | `tipe_aktor/tipe_aktor.py buat`, isi lembar, lalu `gabung`, ulangi langkah 8 | ± 30 menit | `hasil/peringkat_top50.csv`, `hasil/rekap_tipe_aktor.csv`, `tipe_aktor/catatan_klasifikasi.csv` | **ya**: lembar sudah berisi bukti profil 6 Des 2026; peneliti memeriksa tiap baris dan mengisi `diperiksa = ya` |
+| 10 | Gambar 4.1 dengan Gephi | `python P4_ANALISIS/laporan/siapkan_gephi.py`, lalu ekspor di Gephi (bagian 1a) | ± 2 menit + 5 menit | `hasil/graf_balasan_gephi.gexf`, `laporan/gambar/gambar2_jaringan_balasan_gephi.png` | **ya** (ekspor PNG) |
 | 11 | Laporan Bab I–V | `python P4_ANALISIS/laporan/susun.py` | detik | `../FinalProject_Anmedsos_kelompok 8_2026Ganjil_Bab I-V.docx` | — |
 
-Jalankan semua perintah dari folder `Proyek`. Langkah 2–9 memakai lingkungan
-analisis, langkah 0 dan 11 memakai lingkungan alat (bagian 2).
+Jalankan semua perintah dari folder akar proyek (folder yang berisi `README.md`,
+`P3_X/`, dan `P4_ANALISIS/`). Langkah 2–9 memakai lingkungan analisis, langkah 0,
+10, dan 11 memakai lingkungan alat (bagian 2).
+
+`susun.py` mengisi bagian tipe aktor di Bab III, IV, dan V secara otomatis dari
+`hasil/peringkat_top50.csv` setelah `tipe_aktor.py gabung` menyalin 50 akun yang
+sudah diperiksa. Selama belum lengkap, penanda kuning `[[...]]` dipertahankan.
+Gambar 4.1 memakai `laporan/gambar/gambar2_jaringan_balasan_gephi.png` bila berkas
+itu ada; bila belum ada, versi matplotlib dipakai.
+
+### 1a. Ekspor Gambar 4.1 dari Gephi
+
+`siapkan_gephi.py` membaca `hasil/graf_balasan.gexf` dan menulis
+`hasil/graf_balasan_gephi.gexf` berisi 1.490 simpul yang sama dengan Gambar 4.1
+versi matplotlib. Posisi ForceAtlas2 (implementasi NetworkX, seed 1), warna
+komunitas Louvain, ukuran simpul, dan label sepuluh akun teratas sudah tersimpan
+di berkas itu.
+
+1. Buka Gephi (0.10 atau lebih baru), **File → Open** → `hasil/graf_balasan_gephi.gexf`,
+   pilih *New workspace*, lalu OK.
+2. Tab **Preview**, pilih preset *Default*. Pada panel kiri:
+   - *Nodes* → *Border Width* 0,3.
+   - *Node Labels* → centang *Show Labels*, **hilangkan centang *Proportional size***,
+     font 24, *Outline size* 3 (garis putih agar label terbaca).
+   - Bila simpul masih terlalu kecil atau besar: tab Overview → *Appearance* →
+     *Nodes* → ikon ukuran → *Ranking* → `Derajat`, atur *Min size* dan *Max size*
+     (mis. 8 dan 80), lalu *Apply*.
+   - *Edges* → *Thickness* 0,5, *Opacity* 20, hilangkan centang *Curved*.
+3. Klik **Refresh** dan periksa tampilannya.
+4. **Export: SVG/PDF/PNG** → PNG, atur resolusi 3000 × 3000 piksel, simpan sebagai
+   `P4_ANALISIS/laporan/gambar/gambar2_jaringan_balasan_gephi.png`.
+5. Jalankan ulang `python P4_ANALISIS/laporan/susun.py`.
+
+Jangan menjalankan layout lain di tab Overview kecuali posisinya memang ingin
+diubah; posisi dari berkas sudah merupakan hasil ForceAtlas2 (*scaling* 40,
+*gravity* 0,05 dengan *strong gravity*, 600 iterasi, halo simpul untuk mencegah
+penumpukan). Bila dua label bertumpuk, layout *Label Adjust* di Overview boleh
+dijalankan beberapa detik; layout ini hanya menggeser simpul berlabel sedikit.
 
 **Catatan langkah 1.** Pelabelan LLM dijalankan pada GPU NVIDIA RTX A4000
 (16 GB) dengan Ollama 0.40.3. Skrip penjalannya tidak tersimpan di folder proyek
@@ -94,7 +130,8 @@ P4_ANALISIS/
 ├── uji fleiss kappa.ipynb    kesepakatan antar-LLM (trio final + pembanding)
 ├── label_final/              label final, validasi, fine-tune IndoBERT
 ├── tipe_aktor/               klasifikasi tipe aktor 50 akun teratas (RQ4)
-├── laporan/                  penyusun laporan Bab I–V dari template
+├── laporan/                  penyusun laporan Bab I–V dari template, isi_tipe_aktor.py,
+│                             siapkan_gephi.py (GEXF siap render Gephi)
 ├── hasil/                    semua keluaran (tabel, graf GEXF, gambar, model)
 └── requirements*.txt
 ```
@@ -172,12 +209,12 @@ jangan dipakai untuk demo.
 
 ## 7. Kode lama
 
-Kode yang tidak dipakai untuk hasil akhir sudah dipindah ke
-`../arsip/kode_lama/P4_ANALISIS/` (penjelasan di `../arsip/README.md`):
-pipeline pelabelan IndoBERT awal (`A_sentimen.ipynb`, `00`–`02`), versi skrip
-dari `B_analisis` (`03`–`06`), `label_claude/`, `periksa_lembar.py`, dan
-`ambil_profil.py`. `00_uji_model.py` di sana adalah skrip pemilihan model
-pembanding mdhugol yang dirujuk Bab III 3.2.7.
+Kode yang tidak dipakai untuk hasil akhir (pipeline pelabelan IndoBERT awal,
+versi skrip dari `B_analisis`, `label_claude/`, `periksa_lembar.py`,
+`ambil_profil.py`, dan `00_uji_model.py` untuk pemilihan model pembanding
+mdhugol) tidak disertakan di folder ini. Folder `arsip/` yang dulu menyimpannya
+tidak ada di folder proyek maupun di repositori. Hasil akhir tidak memerlukan
+kode tersebut.
 
 Berkas `hasil/*.sebelum_label_final.csv` **jangan dihapus**: itu berkas dasar
 (ID utuh + kunci teks per baris) yang dibaca `gabung_label.py`.

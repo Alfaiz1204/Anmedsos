@@ -12,11 +12,21 @@ import docx
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from alat import Penyusun  # noqa: E402
 from isi_indobert import INDOBERT  # noqa: E402
+from isi_tipe_aktor import TIPE_AKTOR  # noqa: E402
 
-PROYEK = Path(r'D:\FAIZ\KULIAH\programming\SEMESTER 7\Analisis Media Sosial\Proyek')
+# folder akar proyek (berisi README.md, P3_X/, P4_ANALISIS/), tidak bergantung
+# pada letak folder di komputer
+PROYEK = Path(__file__).resolve().parents[2]
 TEMPLATE = PROYEK / 'Proyek Anmedsos.docx'
 KELUAR = PROYEK / 'FinalProject_Anmedsos_kelompok 8_2026Ganjil_Bab I-V.docx'
 GAMBAR = Path(__file__).resolve().parent / 'gambar'
+# Gambar 4.1 hasil ekspor Gephi (lihat P4_ANALISIS/README.md bagian Gephi);
+# selama belum ada, versi matplotlib dipakai dan penanda [[...]] dipertahankan
+GAMBAR_GEPHI = GAMBAR / 'gambar2_jaringan_balasan_gephi.png'
+TA = TIPE_AKTOR
+if TA is None:
+    print('Catatan: tipe aktor belum lengkap (isi lembar, lalu tipe_aktor.py gabung); '
+          'penanda [[...]] RQ4 dipertahankan.')
 
 dok = docx.Document(str(TEMPLATE))
 # margin template berupa pecahan twip; dibulatkan agar terbaca python-docx
@@ -167,9 +177,20 @@ S.ganti(P[178], 'Karena 44,7 persen baris balasan berada pada unggahan satu akun
         '*degree* tertinggi kemudian diklasifikasikan secara manual ke dalam tipe '
         'aktor, yaitu Media/Berita, Analis/Praktisi, Komunitas/Grup, Influencer Ritel, '
         'Institusi/Regulator, Akun Anonim, dan Lainnya, berdasarkan profil dan isi '
-        'unggahan akun. [[Lengkapi setelah klasifikasi selesai: urutan keputusan, '
-        'tanggal pemeriksaan profil, dan bahwa usulan awal dibantu AI tanpa bio lalu '
-        'diverifikasi peneliti.]]')
+        'unggahan akun. ' + (
+            '[[Lengkapi setelah klasifikasi selesai: urutan keputusan, '
+            'tanggal pemeriksaan profil, dan bahwa usulan awal dibantu AI tanpa bio lalu '
+            'diverifikasi peneliti.]]' if TA is None else
+            'Klasifikasi mengikuti tujuh langkah keputusan berurutan, yaitu akun resmi '
+            'lembaga, organisasi media, kelompok atau komunitas, akun yang fokusnya di '
+            'luar pasar modal, perorangan dengan kredensial pasar modal yang dapat dicek, '
+            'perorangan dengan identitas asli, dan akun anonim. Usulan awal dibuat dengan '
+            'bantuan AI dari nama akun, jumlah pengikut, umur akun, dan teks pada data, '
+            'tanpa bio. Pada %s, bio dan keterangan profil publik setiap akun '
+            'dikumpulkan dengan bantuan AI, lalu usulan diperbarui menurut langkah '
+            'keputusan tersebut. Peneliti memeriksa setiap akun dan menetapkan tipe '
+            'akhirnya. Sebanyak %d dari 50 usulan awal berubah setelah pemeriksaan '
+            'profil.' % (TA['tanggal'], TA['n_ubah'])))
 
 # Tabel 3.4 (konfigurasi): baris pembagian data dan IndoBERT
 t6 = dok.tables[6]
@@ -293,12 +314,22 @@ S.isi('Modularitas 0,691 dengan 130 komunitas dan indeks E-I −0,650 menunjukka
       'dengan resiprositas rendah dan 77,6 persen simpul berderajat satu adalah '
       '*Broadcast Network*: akun pusat menyiarkan, dan kerumunan merespons tanpa '
       'saling bercakap. Gambar 4.1 memperlihatkan bentuk tersebut.')
-S.gambar(GAMBAR / 'gambar2_jaringan_balasan.png', 13.0,
-         'Gambar 4.1. Jaringan Balasan Antarakun (1.490 Simpul Berderajat ≥ 2, Warna '
-         'Menurut Komunitas Louvain)')
-S.isi('[[Ganti Gambar 4.1 dengan visualisasi Gephi (ForceAtlas2) dari '
-      'hasil/graf_balasan.gexf, diwarnai menurut atribut Komunitas dan diberi label '
-      'pada akun teratas.]]')
+if GAMBAR_GEPHI.exists():
+    S.gambar(GAMBAR_GEPHI, 15.0,
+             'Gambar 4.1. Jaringan Balasan Antarakun dengan Tata Letak ForceAtlas2 '
+             '(1.490 Simpul Berderajat ≥ 2, Warna Menurut Komunitas Louvain)')
+    S.isi('Gambar 4.1 dirender dengan Gephi dari hasil/graf_balasan_gephi.gexf. '
+          'Delapan komunitas terbesar diberi warna, yaitu komunitas 40 (biru), 0 '
+          '(oranye), 31 (hijau), 3 (merah), 91 (ungu), 26 (cokelat), 58 (merah muda), '
+          'dan 1 (abu-abu tua). Komunitas lain berwarna abu-abu muda. Ukuran simpul '
+          'sebanding dengan akar derajat, dan label ditampilkan pada sepuluh akun '
+          'berderajat tertinggi.')
+else:
+    S.gambar(GAMBAR / 'gambar2_jaringan_balasan.png', 13.0,
+             'Gambar 4.1. Jaringan Balasan Antarakun (1.490 Simpul Berderajat ≥ 2, '
+             'Warna Menurut Komunitas Louvain)')
+    S.isi('[[Ganti Gambar 4.1 dengan ekspor Gephi dari hasil/graf_balasan_gephi.gexf '
+          'dan simpan sebagai laporan/gambar/gambar2_jaringan_balasan_gephi.png.]]')
 
 # 4.3 RQ1
 S.par('h2', '4.3 Distribusi Perhatian pada Jaringan Komentar (RQ1)')
@@ -439,12 +470,67 @@ S.isi('Dua ciri lain dari 50 akun teratas penting untuk penafsiran. Pertama, 18 
       'pasar modal. Satu akun lain, @grok, adalah bot AI yang membalas ketika di-tag '
       'pengguna, sehingga menjadi rujukan dalam percakapan saham.')
 
+def daftar(item, kata='dan'):
+    item = list(item)
+    if len(item) == 1:
+        return item[0]
+    if len(item) == 2:
+        return item[0] + ' ' + kata + ' ' + item[1]
+    return ', '.join(item[:-1]) + ', ' + kata + ' ' + item[-1]
+
+
 S.par('h3', '4.6.2 Tipe Aktor')
-S.isi('[[Bagian ini dilengkapi setelah klasifikasi tipe aktor 50 akun teratas '
-      'selesai: Tabel 4.8 rekap jumlah dan median sentralitas per tipe aktor, uji '
-      'Kruskal-Wallis derajat antartipe, komposisi sentimen per tipe, serta jawaban '
-      'tipe aktor mana yang mendominasi posisi sentral. Sumber angka: '
-      'hasil/rekap_tipe_aktor.csv dan keluaran B_analisis.ipynb.]]')
+if TA is None:
+    S.isi('[[Bagian ini dilengkapi setelah klasifikasi tipe aktor 50 akun teratas '
+          'selesai: Tabel 4.8 rekap jumlah dan median sentralitas per tipe aktor, uji '
+          'Kruskal-Wallis derajat antartipe, komposisi sentimen per tipe, serta jawaban '
+          'tipe aktor mana yang mendominasi posisi sentral. Sumber angka: '
+          'hasil/peringkat_top50.csv setelah tipe_aktor.py gabung.]]')
+else:
+    S.isi('Hasil klasifikasi tipe aktor pada 50 akun dengan derajat tertinggi '
+          'disajikan pada Tabel 4.8. Pangsa derajat masuk dihitung terhadap seluruh '
+          'derajat masuk 50 akun tersebut, dan komposisi sentimen adalah rata-rata '
+          'proporsi per akun.')
+    S.tabel('Tabel 4.8 Rekap Tipe Aktor pada 50 Akun Paling Sentral',
+            ['Tipe aktor', 'Jumlah akun', 'Pangsa derajat masuk (persen)',
+             'Median derajat', 'Median betweenness', 'Positif (persen)',
+             'Netral (persen)', 'Negatif (persen)'],
+            TA['baris_tabel'],
+            [2.9, 1.5, 1.9, 1.7, 2.6, 1.8, 1.8, 1.8],
+            rata=['left'] + ['center'] * 7)
+    if TA['t_n'] == TA['t_d']:
+        kal = ('Tipe %s memiliki jumlah akun terbanyak (%d akun) dan menerima %s '
+               'persen derajat masuk.' % (TA['t_n'], TA['n_n'], TA['pangsa_d']))
+    else:
+        kal = ('Tipe dengan jumlah akun terbanyak adalah %s (%d akun). Derajat masuk '
+               'terbesar diterima tipe %s, yaitu %s persen dari derajat masuk 50 akun '
+               'teratas.' % (TA['t_n'], TA['n_n'], TA['t_d'], TA['pangsa_d']))
+    kal += (' Sebanyak %d dari sepuluh akun teratas bertipe %s.'
+            % (TA['n_top10'], TA['t_top10']))
+    if TA['absen']:
+        kal += (' Pada 50 akun teratas tidak terdapat akun bertipe %s.'
+                % daftar(TA['absen'], 'maupun'))
+    S.isi(kal)
+    if 'Lainnya' in TA['med_teks'] and TA['t_d'] in TA['med_teks'] \
+            and TA['t_d'] != 'Lainnya':
+        S.isi('Akun bertipe Lainnya umumnya masuk 50 besar melalui sedikit teks yang '
+              'ramai dibalas. Median jumlah teksnya %s teks, dibandingkan %s teks pada '
+              'tipe %s. Fokus akun-akun ini berada di luar pasar modal.'
+              % (TA['med_teks']['Lainnya'], TA['med_teks'][TA['t_d']], TA['t_d']))
+    if TA['uji']:
+        U4 = TA['uji']
+        S.isi('Uji Kruskal-Wallis atas derajat total pada tipe yang memiliki paling '
+              'sedikit tiga akun (%s) menghasilkan H = %s (df = %d, p %s). Derajat '
+              'antartipe %s pada taraf 0,05.'
+              % (daftar(U4['tipe']), U4['H'], U4['df'], U4['p'],
+                 'berbeda signifikan' if U4['beda'] else 'tidak berbeda signifikan'))
+    kal = ('Di antara tipe dengan paling sedikit tiga akun, porsi konten negatif '
+           'tertinggi terdapat pada %s (%s persen), dan porsi netral tertinggi terdapat '
+           'pada %s (%s persen).' % (TA['t_neg'], TA['neg'], TA['t_net'], TA['net']))
+    if TA['kecil']:
+        kal += (' Tipe dengan kurang dari tiga akun (%s) dibaca secara deskriptif.'
+                % daftar(TA['kecil']))
+    S.isi(kal)
 
 S.par('h3', '4.6.3 Sentimen Konten Aktor Sentral')
 S.isi('Komposisi sentimen konten 50 aktor teratas dibandingkan dengan seluruh akun '
@@ -475,8 +561,12 @@ S.isi('Pola paling mencolok terlihat pada komunitas terbesar. @LambeSahamjja sen
       'responsnya didominasi kekecewaan, kritik, dan kecurigaan terhadap manipulasi.')
 S.isi('**Jawaban RQ4.** Posisi sentral pada jaringan balasan dikuasai satu akun, '
       '@LambeSahamjja, diikuti akun-akun dengan derajat jauh lebih kecil; struktur ini '
-      'membentuk *Broadcast Network*. [[Tipe aktor yang mendominasi: dilengkapi '
-      'setelah klasifikasi selesai.]] Konten aktor sentral cenderung lebih netral dan '
+      'membentuk *Broadcast Network*. ' + (
+          '[[Tipe aktor yang mendominasi: dilengkapi setelah klasifikasi selesai.]]'
+          if TA is None else
+          'Berdasarkan derajat masuk, tipe aktor yang mendominasi posisi sentral adalah '
+          '%s (%s persen derajat masuk 50 akun teratas).' % (TA['t_d'], TA['pangsa_d']))
+      + ' Konten aktor sentral cenderung lebih netral dan '
       'kurang negatif dibanding akun lainnya, tetapi dengan efek yang sangat kecil.')
 
 # 4.7
@@ -497,9 +587,18 @@ S.isi('Temuan RQ2 dan RQ3 mempertegas implikasinya. Karena topik tidak menentuka
       'tertentu. Satu akun pusat menjangkau 40 persen simpul jaringan dalam satu '
       'komunitas, jauh lebih efisien daripada menjangkau ribuan akun pinggiran yang '
       'masing-masing hanya hadir sekali. Bagi OJK dan BEI, peta akun sentral seperti '
-      'Tabel 4.7 dapat menjadi titik awal pemilihan mitra atau sasaran edukasi. '
-      '[[Lengkapi dengan tipe aktor: apakah posisi pusat diisi akun yang akuntabel '
-      'atau tidak.]]')
+      'Tabel 4.7 dapat menjadi titik awal pemilihan mitra atau sasaran edukasi. ' + (
+          '[[Lengkapi dengan tipe aktor: apakah posisi pusat diisi akun yang akuntabel '
+          'atau tidak.]]' if TA is None else
+          'Klasifikasi tipe aktor menunjukkan bahwa %s persen derajat masuk 50 akun '
+          'teratas diterima tipe %s. ' % (TA['pangsa_d'], TA['t_d'])
+          + ('Pada 50 akun tersebut tidak terdapat akun Institusi/Regulator maupun '
+             'Analis/Praktisi.' if TA['n_inst'] + TA['n_analis'] == 0 else
+             'Pada 50 akun tersebut terdapat %d akun Institusi/Regulator dan %d akun '
+             'Analis/Praktisi.' % (TA['n_inst'], TA['n_analis']))
+          + (' Oleh karena itu, perhatian terbesar dalam percakapan ini tertuju pada '
+             'akun yang identitas penulisnya tidak dapat dikenali dari profil publik.'
+             if TA['t_d'] == 'Akun Anonim' else '')))
 S.isi('Dari sisi muatan, negativitas tidak terutama berasal dari akun pusat, '
       'melainkan dari responsnya: aktor sentral lebih netral, sedangkan pinggiran dan '
       'komunitas di sekitar pusat lebih negatif. Hal ini perlu dibaca dalam konteks '
@@ -537,7 +636,11 @@ S.butir('3.', 'Jumlah penayangan berhubungan kuat dengan jumlah akun pembalas un
         'kali lipat hanya menambah pembalas sekitar 1,4 kali lipat.')
 S.butir('4.', 'Posisi sentral pada jaringan balasan dikuasai @LambeSahamjja (34,6 '
         'persen derajat masuk, *betweenness* 0,801), dan jaringan secara keseluruhan '
-        'berbentuk *Broadcast Network*. [[Tipe aktor dominan: dilengkapi.]] Konten '
+        'berbentuk *Broadcast Network*. ' + (
+            '[[Tipe aktor dominan: dilengkapi.]]' if TA is None else
+            'Berdasarkan derajat masuk, tipe aktor yang mendominasi adalah %s (%s '
+            'persen derajat masuk 50 akun teratas).' % (TA['t_d'], TA['pangsa_d']))
+        + ' Konten '
         'aktor sentral lebih netral dan kurang negatif dibanding akun lainnya '
         '(χ² = 9,670, p = 0,008), tetapi ukuran efeknya sangat kecil (V = 0,038).')
 S.isi('Secara praktis, sasaran edukasi pasar modal di media sosial lebih tepat '
@@ -561,8 +664,11 @@ S.butir('4.', 'Satu akun menguasai sebagian besar perhatian, sehingga beberapa u
         'komunitas memakai Louvain yang tidak menjamin keterhubungan tiap komunitas '
         '(Traag dkk., 2019).')
 S.butir('5.', 'Profil akun dapat berubah setelah data diambil, sehingga klasifikasi '
-        'tipe aktor mencerminkan keadaan pada saat pemeriksaan. [[Sesuaikan dengan '
-        'prosedur klasifikasi akhir.]]')
+        'tipe aktor mencerminkan keadaan pada saat pemeriksaan. ' + (
+            '[[Sesuaikan dengan prosedur klasifikasi akhir.]]' if TA is None else
+            'Bio profil publik dikumpulkan pada %s. Klasifikasi didasarkan pada '
+            'informasi yang ditampilkan di X dan tidak memverifikasi identitas atau '
+            'kredensial di luar platform.' % TA['tanggal']))
 
 S.par('h2', '5.3 Arah Pengembangan')
 S.butir('1.', 'Mengganti Louvain dengan Leiden dan menambahkan analisis temporal, '

@@ -1,0 +1,42 @@
+LAPORAN PELABELAN SENTIMEN 3 LLM
+Dibuat: 2026-11-22T06:05:16
+
+Ollama 0.40.3  |  GPU: NVIDIA RTX A4000, 15352 MiB, 595.71.05
+  gemma4:12b     Google   digest 6114515d63c1  11.9B Q4_K_M
+  qwen3.5:9b     Alibaba  digest 56671c2ab938  9.0B Q4_K_M
+  gpt-oss:20b    OpenAI   digest f38aa0c53da5  20.9B MXFP4
+  qwen2.5:7b-instruct-q3_K_M Alibaba  digest 29492a928341  7.6B Q3_K_M
+  qwen2.5:latest Alibaba  digest 845dbda0ea48  7.6B Q4_K_M
+Pengaturan: suhu 0, seed 42, num_ctx 4096
+
+Data: 1,440 unggahan + 11,421 baris balasan = 12,861 baris
+Teks kosong setelah dibersihkan (tidak dilabeli): 198 baris
+Teks unik yang dilabeli: 12,081
+
+Sebaran label per model (teks unik):
+  model           positif   netral  negatif   tdk valid
+  gemma4:12b        2,022    2,713    7,346           0
+  qwen3.5:9b        1,803    4,147    6,131           0
+  gpt-oss:20b       1,489    4,953    5,639           0
+  qwen2.5:7b-instruct-q3_K_M    1,037    5,017    6,027           0
+  qwen2.5:latest    1,016    4,534    6,531           0
+
+Kesepakatan antar-model (12,081 teks dengan tiga label valid):
+  Fleiss kappa = 0.5817 (sedang (moderate))
+  Cohen kappa gemma4:12b vs qwen3.5:9b = 0.6298
+  Cohen kappa gemma4:12b vs gpt-oss:20b = 0.5568
+  Cohen kappa gemma4:12b vs qwen2.5:7b-instruct-q3_K_M = 0.4858
+  Cohen kappa gemma4:12b vs qwen2.5:latest = 0.5302
+  Cohen kappa qwen3.5:9b vs gpt-oss:20b = 0.5997
+  Cohen kappa qwen3.5:9b vs qwen2.5:7b-instruct-q3_K_M = 0.5452
+  Cohen kappa qwen3.5:9b vs qwen2.5:latest = 0.5720
+  Cohen kappa gpt-oss:20b vs qwen2.5:7b-instruct-q3_K_M = 0.5639
+  Cohen kappa gpt-oss:20b vs qwen2.5:latest = 0.5644
+  Cohen kappa qwen2.5:7b-instruct-q3_K_M vs qwen2.5:latest = 0.7903
+
+Hasil voting (teks unik):
+  sepakat_3        2,732  (22.6%)
+  mayoritas_2      9,349  (77.4%)
+  seri_manual          0  (0.0%)
+  seri_belum           0  (0.0%)
+Label akhir: positif 1,376, netral 4,228, negatif 6,477
