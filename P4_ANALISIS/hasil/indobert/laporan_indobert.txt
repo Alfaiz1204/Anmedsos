@@ -1,47 +1,44 @@
-FINE-TUNE INDOBERT DAN PEMBANDING SIAP PAKAI
+FINE-TUNE INDOBERT DUA KELAS DAN PEMBANDING SIAP PAKAI
 ==================================================================
 Perangkat   : NVIDIA GeForce RTX 4050 Laptop GPU
-Data        : latih 9660 teks, uji 2421 teks, validasi manual 150 teks
-Sebaran latih: negatif 53.9%, netral 32.2%, positif 13.9%
-Model latih : indobenchmark/indobert-base-p1, masukan (teks, konteks)
+Data        : latih 5003, uji 1215, validasi manual berpolaritas 60
+Sebaran latih: negatif 81.5%, positif 18.5%
 Parameter   : epoch 3, lr 2e-05, batch 16, panjang maks 256, warmup 10%, weight decay 0.01, fp16, seed 42
 
 Melatih...
-  epoch 1/3  loss latih 0.7091  (110 detik)
-  epoch 2/3  loss latih 0.3927  (109 detik)
-  epoch 3/3  loss latih 0.1780  (111 detik)
-  total waktu latih: 5.5 menit
+  epoch 1/3  loss latih 0.3351  (62 detik)
+  epoch 2/3  loss latih 0.1694  (53 detik)
+  epoch 3/3  loss latih 0.0604  (54 detik)
+  total waktu latih: 2.8 menit
 
-Waktu inferensi fine-tune pada 2421 teks uji: 13.2 detik
+Waktu inferensi fine-tune pada 1215 teks uji: 5.8 detik
 
-DATA UJI vs label final (voting 3 LLM + seri manual) (n = 2421)
+DATA UJI vs label voting (n = 1215)
   model                               akurasi  F1 makro    kappa
-  IndoBERT fine-tune                    0.776     0.731    0.615
-  mdhugol siap pakai (pembanding)       0.644     0.574    0.388
+  IndoBERT fine-tune                    0.914     0.839    0.679
+  mdhugol siap pakai                    0.851     0.751    0.503
 
   Rincian per kelas, IndoBERT fine-tune:
                   precision    recall  f1-score   support
     
-         negatif      0.841     0.839     0.840      1301
-          netral      0.715     0.750     0.732       804
-         positif      0.661     0.585     0.621       316
+         negatif      0.943     0.954     0.949      1015
+         positif      0.751     0.710     0.730       200
     
-        accuracy                          0.776      2421
-       macro avg      0.739     0.725     0.731      2421
-    weighted avg      0.775     0.776     0.775      2421
-  Matriks kekeliruan fine-tune (baris = label final, kolom = prediksi):
-              negatif   netral  positif
-     negatif     1091      170       40
-      netral      146      603       55
-     positif       61       70      185
+        accuracy                          0.914      1215
+       macro avg      0.847     0.832     0.839      1215
+    weighted avg      0.912     0.914     0.913      1215
+  Matriks kekeliruan (baris = label voting, kolom = prediksi):
+              negatif  positif
+     negatif      968       47
+     positif       58      142
 
-VALIDASI 150 vs label manual peneliti (n = 150)
+VALIDASI vs label manual (n = 60)
   model                               akurasi  F1 makro    kappa
-  IndoBERT fine-tune                    0.647     0.610    0.440
-  mdhugol siap pakai (pembanding)       0.493     0.455    0.216
+  IndoBERT fine-tune                    0.983     0.978    0.957
+  mdhugol siap pakai                    0.867     0.814    0.630
 
-VALIDASI, hanya teks asli dibaca, vs label manual (n = 105)
+VALIDASI, hanya teks asli dibaca (n = 39)
   model                               akurasi  F1 makro    kappa
-  IndoBERT fine-tune                    0.629     0.608    0.409
-  mdhugol siap pakai (pembanding)       0.457     0.437    0.189
+  IndoBERT fine-tune                    1.000     1.000    1.000
+  mdhugol siap pakai                    0.897     0.856    0.711
 

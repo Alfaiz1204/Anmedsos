@@ -1,9 +1,7 @@
-"""Angka tipe aktor (RQ4) untuk Bab III, IV, dan V.
+"""Angka tipe aktor (RQ4) dari hasil/peringkat_top50.csv.
 
-Dibaca dari hasil/peringkat_top50.csv (kolom tipe_aktor, diisi oleh
-tipe_aktor.py gabung) dan tipe_aktor/catatan_klasifikasi.csv. Selama belum
-semua 50 akun diperiksa peneliti, TIPE_AKTOR bernilai None dan susun.py
-mempertahankan penanda [[...]] pada laporan.
+TIPE_AKTOR bernilai None selama belum semua 50 akun diperiksa peneliti.
+Komposisi sentimen dihitung dari akun yang memiliki teks berpolaritas.
 """
 from pathlib import Path
 
@@ -13,7 +11,7 @@ from scipy import stats
 P4 = Path(__file__).resolve().parent.parent
 BERKAS_TOP = P4 / 'hasil' / 'peringkat_top50.csv'
 BERKAS_CATATAN = P4 / 'tipe_aktor' / 'catatan_klasifikasi.csv'
-TANGGAL_CEK = '6 Desember 2026'   # tanggal pengumpulan bio profil publik
+TANGGAL_CEK = '6 Desember 2026'
 SEMUA_TIPE = ['Institusi/Regulator', 'Media/Berita', 'Komunitas/Grup',
               'Analis/Praktisi', 'Influencer Ritel', 'Akun Anonim', 'Lainnya']
 ALFA = 0.05
@@ -43,15 +41,15 @@ def hitung():
 
     total_masuk = tp['derajat_masuk'].sum()
     g = tp.groupby('tipe_aktor')
+    gp = tp[tp['n_polar'] > 0].groupby('tipe_aktor')
     rek = pd.DataFrame({
         'jumlah': g.size(),
         'masuk': g['derajat_masuk'].sum(),
         'med_derajat': g['derajat_total'].median(),
         'med_betweenness': g['betweenness'].median(),
         'med_teks': g['n_teks'].median(),
-        'positif': g['prop_positif'].mean() * 100,
-        'netral': g['prop_netral'].mean() * 100,
-        'negatif': g['prop_negatif'].mean() * 100,
+        'negatif': gp['prop_negatif'].mean() * 100,
+        'positif': gp['prop_positif'].mean() * 100,
     })
     rek['pangsa_masuk'] = rek['masuk'] / total_masuk * 100
     rek = rek.sort_values(['jumlah', 'masuk'], ascending=False)
@@ -60,7 +58,7 @@ def hitung():
     for t, r in rek.iterrows():
         baris.append([t, str(int(r['jumlah'])), angka(r['pangsa_masuk']),
                       angka(r['med_derajat'], 1), angka(r['med_betweenness'], 3),
-                      angka(r['positif']), angka(r['netral']), angka(r['negatif'])])
+                      angka(r['negatif']), angka(r['positif'])])
 
     kel = {t: d['derajat_total'].values for t, d in g if len(d) >= 3}
     if len(kel) >= 2:
@@ -86,7 +84,7 @@ def hitung():
         'n_analis': int(rek['jumlah'].get('Analis/Praktisi', 0)),
         'uji': uji,
         't_neg': besar['negatif'].idxmax(), 'neg': angka(besar['negatif'].max()),
-        't_net': besar['netral'].idxmax(), 'net': angka(besar['netral'].max()),
+        't_pos': besar['positif'].idxmax(), 'pos': angka(besar['positif'].max()),
         'med_teks': {t: angka(v, 1) for t, v in rek['med_teks'].items()},
         'kecil': [t for t in rek.index if rek.loc[t, 'jumlah'] < 3],
     }

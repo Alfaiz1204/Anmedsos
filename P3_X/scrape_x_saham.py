@@ -14,7 +14,7 @@ if sys.version_info < (3, 10):
 
 from twikit import Client
 
-try:  # letak kelas error sempat berpindah antar versi
+try:
     from twikit.errors import TooManyRequests, TwitterException
 except ImportError:
     from twikit import TooManyRequests, TwitterException
@@ -239,7 +239,7 @@ def rakit_query(keyword, sejak, sampai):
     lang: dan min_replies: sengaja dimatikan secara bawaan. Keduanya memangkas hasil
     jauh lebih banyak daripada yang terlihat: deteksi bahasa X meleset pada cuitan
     pendek berisi kode emiten, dan min_replies: membuang post yang balasannya baru
-    muncul setelah tweet diindeks. Jalankan cek_query.py untuk melihat selisihnya.
+    muncul setelah tweet diindeks.
     """
     bagian = [keyword, "-filter:replies", "-filter:retweets"]
     if BAHASA:
@@ -458,9 +458,6 @@ def baris_balasan(info, simpul, nomor_awal):
     - balasan tingkat 1  -> is_reply = False, isi di kolom *_komentar
     - balasan tingkat >=2 -> is_reply = True, kolom *_komentar menyimpan akar
       thread-nya dan kolom *_reply menyimpan balasannya sendiri
-
-    Konvensi itu yang dibaca edgelist.py: dimensi Comment memakai baris
-    is_reply == False, dimensi Reply memakai baris is_reply == True.
     """
     t = info["tweet"]
     post_id = str(ambil(t, "id", ""))

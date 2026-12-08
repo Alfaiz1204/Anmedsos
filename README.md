@@ -3,8 +3,9 @@
 Final project mata kuliah Analisis Media Sosial, Kelompok 8, semester ganjil 2026.
 Penelitian ini memetakan siapa yang menguasai perhatian dalam percakapan saham di
 X (5 Agustus – 3 November 2026; 1.440 unggahan, 11.421 balasan) memakai jaringan
-dua mode (akun–unggahan) dan jaringan balasan (akun–akun), dengan sentimen hasil
-voting tiga LLM sebagai atribut node.
+dua mode (akun–unggahan) dan jaringan balasan (akun–akun). Sentimen dua kelas
+(negatif/positif) dari tiga LLM menjadi atribut node; akun yang teksnya netral tetap
+ada di jaringan.
 
 ## Peta folder
 
@@ -28,8 +29,8 @@ Urutan lengkap, perintah, waktu, dan lingkungan Python ada di
 
 ```bash
 # dari folder akar proyek (folder README ini), lingkungan analisis (conda env tf-gpu-38)
+python P4_ANALISIS/label_final/siapkan_label.py
 python P4_ANALISIS/label_final/gabung_label.py
-python P4_ANALISIS/label_final/kumpulkan_label_model.py
 python P4_ANALISIS/label_final/latih_indobert.py
 #   lalu jalankan notebook P4_ANALISIS/uji fleiss kappa.ipynb dan B_analisis.ipynb
 

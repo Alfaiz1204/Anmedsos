@@ -1,22 +1,13 @@
-"""Klasifikasi tipe aktor untuk 50 akun paling sentral (RQ4).
+"""Klasifikasi tipe aktor 50 akun paling sentral (RQ4).
 
-  python P4_ANALISIS/tipe_aktor/tipe_aktor.py buat
-      -> lembar_tipe_aktor.xlsx: 50 akun + tautan profil + data pendukung +
-         contoh teks + USULAN tipe (dibantu AI, dari nama akun, pengikut, umur
-         akun, dan teks; TANPA bio karena profil tidak bisa diambil otomatis).
-         Kolom tipe_aktor sudah diisi usulan; peneliti memeriksa tiap baris,
-         mengganti bila perlu, lalu mengisi diperiksa = ya.
-  python P4_ANALISIS/tipe_aktor/tipe_aktor.py gabung
-      -> salin HANYA baris diperiksa = ya ke hasil/peringkat_top50.csv
-         (cadangan dibuat dulu), catat perbandingan usulan vs keputusan
-         peneliti, lalu jalankan ulang B_analisis.ipynb.
-
-Bab III wajib menyebut: usulan awal dibantu AI tanpa bio, keputusan akhir oleh
-peneliti setelah memeriksa profil (angka persetujuan ada di
-catatan_klasifikasi.csv).
-
-Mengedit lembar Excel ini lebih aman daripada mengedit peringkat_top50.csv di
-Excel: Excel berbahasa Indonesia menyimpan CSV dengan titik koma.
+    python P4_ANALISIS/tipe_aktor/tipe_aktor.py buat
+        lembar_tipe_aktor.xlsx: 50 akun, tautan profil, contoh teks, dan usulan
+        tipe. Usulan dibuat dengan bantuan AI dari nama akun, pengikut, umur akun,
+        dan teks, tanpa bio. Peneliti memeriksa tiap baris lalu mengisi
+        diperiksa = ya.
+    python P4_ANALISIS/tipe_aktor/tipe_aktor.py gabung
+        salin baris yang sudah diperiksa ke hasil/peringkat_top50.csv dan catat
+        usulan yang diubah peneliti di catatan_klasifikasi.csv.
 """
 import shutil
 import sys
@@ -247,7 +238,7 @@ def gabung():
         print('Usulan diubah peneliti: %d dari %d (%.0f%%)'
               % (int(catatan['diubah_peneliti'].sum()), len(catatan),
                  100.0 * catatan['diubah_peneliti'].mean()))
-    print('Langkah berikutnya: jalankan ulang B_analisis.ipynb.')
+    print('Jalankan ulang B_analisis.ipynb.')
 
 
 if __name__ == '__main__':

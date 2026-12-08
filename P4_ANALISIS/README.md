@@ -14,20 +14,25 @@ sentralitas, uji statistik, gambar, dan penyusunan laporan Bab I–V.
 |---|---|---|---|---|---|
 | 0 | Scraping X | `P3_X/scrape_x_saham.py` (lihat `P3_X/README.md`) | ± jam | `x_saham_posts_3months.csv`, `x_saham_replies_3months.csv` | ekspor cookie |
 | 1 | Pelabelan 5 LLM lewat Ollama (run v3) | dijalankan di komputer lain, lihat catatan di bawah | ± jam | `../label_llm_v3/` | — |
-| 2 | Label final: voting 3 LLM, split, lembar manual | `python P4_ANALISIS/label_final/siapkan_label.py` | detik | `label_voting3.csv`, `lembar_label_manual.xlsx` | — |
-| 3 | Label manual 272 seri + 150 validasi | isi `lembar_label_manual.xlsx` | ± 1–2 jam | — | **ya** |
+| 2 | Label sentimen dua kelas, split, lembar manual | `python P4_ANALISIS/label_final/siapkan_label.py` | detik | `label_voting3.csv`, `pembagian.csv`, `lembar_label_manual.xlsx` | — |
+| 3 | Label manual 150 teks validasi (lembar juga memuat 272 teks seri) | isi `lembar_label_manual.xlsx` | ± 1–2 jam | — | **ya** |
 | 4 | Gabung label + validasi | `python P4_ANALISIS/label_final/gabung_label.py` | detik | `label_final.csv`, `validasi_label.txt`, `hasil/*_sentimen.csv` | — |
-| 5 | Kumpulkan label semua model | `python P4_ANALISIS/label_final/kumpulkan_label_model.py` | detik | `label_semua_model_*.csv` | — |
-| 6 | Uji Fleiss' kappa | jalankan `uji fleiss kappa.ipynb` | ± 1 menit | `hasil/uji_fleiss_kappa.xlsx` | — |
-| 7 | Fine-tune IndoBERT + pembanding | `python P4_ANALISIS/label_final/latih_indobert.py` | ± 8 menit (GPU 6 GB) | `hasil/indobert/` | — |
-| 8 | Graf, sentralitas, statistik, gambar | jalankan `B_analisis.ipynb` | ± 11 menit | `hasil/*.gexf`, tabel, gambar 1–5 | — |
-| 9 | Tipe aktor 50 akun teratas | `tipe_aktor/tipe_aktor.py buat`, isi lembar, lalu `gabung`, ulangi langkah 8 | ± 30 menit | `hasil/peringkat_top50.csv`, `hasil/rekap_tipe_aktor.csv`, `tipe_aktor/catatan_klasifikasi.csv` | **ya**: lembar sudah berisi bukti profil 6 Des 2026; peneliti memeriksa tiap baris dan mengisi `diperiksa = ya` |
-| 10 | Gambar 4.1 dengan Gephi | `python P4_ANALISIS/laporan/siapkan_gephi.py`, lalu ekspor di Gephi (bagian 1a) | ± 2 menit + 5 menit | `hasil/graf_balasan_gephi.gexf`, `laporan/gambar/gambar2_jaringan_balasan_gephi.png` | **ya** (ekspor PNG) |
-| 11 | Laporan Bab I–V | `python P4_ANALISIS/laporan/susun.py` | detik | `../FinalProject_Anmedsos_kelompok 8_2026Ganjil_Bab I-V.docx` | — |
+| 5 | Uji Fleiss' kappa | jalankan `uji fleiss kappa.ipynb` | ± 10 detik | `hasil/uji_fleiss_kappa.xlsx` | — |
+| 6 | Fine-tune IndoBERT + pembanding | `python P4_ANALISIS/label_final/latih_indobert.py` | ± 4 menit (GPU 6 GB) | `hasil/indobert/` | — |
+| 7 | Graf, sentralitas, statistik, gambar | jalankan `B_analisis.ipynb` | ± 11 menit | `hasil/*.gexf`, tabel, gambar 1–5 | — |
+| 8 | Tipe aktor 50 akun teratas | `tipe_aktor/tipe_aktor.py buat`, isi lembar, lalu `gabung`, ulangi langkah 7 | ± 30 menit | `hasil/peringkat_top50.csv`, `hasil/rekap_tipe_aktor.csv`, `tipe_aktor/catatan_klasifikasi.csv` | **ya**: lembar sudah berisi bukti profil 6 Des 2026; peneliti memeriksa tiap baris dan mengisi `diperiksa = ya` |
+| 9 | Gambar 4.1 dengan Gephi | `python P4_ANALISIS/laporan/siapkan_gephi.py`, lalu ekspor di Gephi (bagian 1a) | ± 2 menit + 5 menit | `hasil/graf_balasan_gephi.gexf`, `laporan/gambar/gambar2_jaringan_balasan_gephi.png` | **ya** (ekspor PNG) |
+| 10 | Laporan Bab I–V | `python P4_ANALISIS/laporan/susun.py` | detik | `../FinalProject_Anmedsos_kelompok 8_2026Ganjil_Bab I-V.docx` | — |
 
 Jalankan semua perintah dari folder akar proyek (folder yang berisi `README.md`,
-`P3_X/`, dan `P4_ANALISIS/`). Langkah 2–9 memakai lingkungan analisis, langkah 0,
-10, dan 11 memakai lingkungan alat (bagian 2).
+`P3_X/`, dan `P4_ANALISIS/`). Langkah 2–8 memakai lingkungan analisis, langkah 0,
+9, dan 10 memakai lingkungan alat (bagian 2).
+
+**Skema sentimen dua kelas.** Sebuah teks diberi sentimen negatif atau positif
+hanya bila ketiga LLM menilainya berpolaritas; arahnya mengikuti mayoritas. Teks
+lain bernilai `netral` dan tidak ikut analisis sentimen (proporsi, uji RQ4,
+IndoBERT). Akun dan relasi dari teks netral tetap ada di semua graf, sehingga
+tetap dihitung dalam sentralitas, komunitas Louvain, dan tipologi jaringan.
 
 `susun.py` mengisi bagian tipe aktor di Bab III, IV, dan V secara otomatis dari
 `hasil/peringkat_top50.csv` setelah `tipe_aktor.py gabung` menyalin 50 akun yang
@@ -91,7 +96,7 @@ yang dibaca utuh).
 
 Ada dua lingkungan Python.
 
-**Analisis** — conda env `tf-gpu-38` (Python 3.8.20), dipakai langkah 2–9.
+**Analisis** — conda env `tf-gpu-38` (Python 3.8.20), dipakai langkah 2–8.
 
 ```bash
 conda create -n tf-gpu-38 python=3.8
@@ -127,7 +132,7 @@ P4_ANALISIS/
 ├── konfig.py                 parameter terpusat + penjaga TensorFlow
 ├── pustaka.py                fungsi graf, sentralitas, statistik (dipanggil notebook)
 ├── B_analisis.ipynb          RQ1–RQ4: graf, sentralitas, uji statistik, gambar 1–5
-├── uji fleiss kappa.ipynb    kesepakatan antar-LLM (trio final + pembanding)
+├── uji fleiss kappa.ipynb    kesepakatan antar-LLM (dua kelas; tiga kelas sebagai pembanding)
 ├── label_final/              label final, validasi, fine-tune IndoBERT
 ├── tipe_aktor/               klasifikasi tipe aktor 50 akun teratas (RQ4)
 ├── laporan/                  penyusun laporan Bab I–V dari template, isi_tipe_aktor.py,
@@ -154,18 +159,22 @@ Berkas penting di `hasil/`:
 
 | Ukuran | Nilai |
 |---|---|
-| Teks unik dilabeli / seri manual | 12.081 / 272 (2,3%) |
-| Fleiss' kappa trio final, unggahan / balasan | 0,620 [0,593; 0,646] / 0,573 [0,562; 0,583] |
-| Validasi voting 3 LLM vs manual (n = 150) | akurasi 0,680, F1 makro 0,696, kappa 0,494 |
-| IndoBERT fine-tune vs label final (uji, n = 2.421) | akurasi 0,776, F1 makro 0,731, kappa 0,615 |
-| mdhugol siap pakai vs label final | akurasi 0,644, F1 makro 0,574, kappa 0,388 |
+| Teks unik dilabeli / berpolaritas | 12.081 / 6.218 (51,5%); negatif 81,9%, positif 18,1% |
+| Fleiss' kappa dua kelas: semua / unggahan / komentar+balasan | 0,783 [0,767; 0,798] / 0,870 [0,836; 0,905] / 0,765 [0,747; 0,782] |
+| Fleiss' kappa tiga kelas (pembanding) | 0,592 [0,582; 0,601]; 85,3% ketidaksepakatan melibatkan netral |
+| Validasi ada tidaknya sentimen vs manual (n = 150) | akurasi 0,720, F1 makro 0,718, kappa 0,441 |
+| Validasi arah sentimen vs manual (n = 47) | akurasi 0,979, F1 makro 0,960, kappa 0,921 |
+| IndoBERT fine-tune vs label (uji, n = 1.215) | akurasi 0,914, F1 makro 0,839, kappa 0,679 |
+| mdhugol siap pakai vs label (uji) | akurasi 0,851, F1 makro 0,751, kappa 0,503 |
+| IndoBERT fine-tune vs manual berpolaritas (n = 60) | akurasi 0,983, F1 makro 0,978, kappa 0,957 |
 | Graf balasan | 6.716 akun, 9.346 sisi, 130 komunitas, Q = 0,691 |
 | Tipologi | Broadcast Network (resiprositas 0,132, E-I −0,650) |
 | RQ1 pangsa 10% unggahan teratas / Gini | 59,7% / 0,735 |
 | RQ2 Kruskal-Wallis derajat | H = 8,289, p = 0,082 (tidak berbeda) |
 | RQ3 Spearman penayangan vs pembalas unik | ρ = 0,689, p < 0,001 |
 | RQ4 akun paling sentral | @LambeSahamjja, 34,6% derajat masuk, betweenness 0,801 |
-| RQ4 sentimen aktor sentral vs lainnya | χ² = 9,670, p = 0,008, Cramér V = 0,038 |
+| RQ4 sentimen dominan 50 teratas vs lainnya (negatif/positif) | χ² (Yates) = 0,039, df = 1, p = 0,844, phi = 0,007 |
+| RQ4 rata-rata porsi negatif, akun berpolaritas | 50 teratas 72,4% (41 akun) vs lainnya 85,5% (4.071 akun) |
 
 ## 5. Parameter (Bab III)
 
@@ -174,11 +183,11 @@ Semua ada di `konfig.py` atau di bagian atas skrip masing-masing.
 | Parameter | Nilai | Letak |
 |---|---|---|
 | Suhu / seed / konteks LLM | 0 / 42 / 4.096 token | `label_llm_v3/versi_model.json` |
-| Voting | mayoritas 2 dari 3; seri 1-1-1 dilabel manual | `siapkan_label.py` |
+| Sentimen | negatif/positif bila ketiga LLM berpolaritas, arah = mayoritas; selain itu netral | `siapkan_label.py` |
 | Pembagian data | 80:20 StratifiedGroupKFold, dikelompokkan per teks, seed 42 | `siapkan_label.py` |
 | Validasi manual | 150 teks acak dari data uji, tanpa teks seri | `siapkan_label.py` |
 | Fine-tune | indobert-base-p1, pasangan teks-konteks, 3 epoch, lr 2e-5, batch 16, 256 token, warmup 10%, fp16, seed 42 | `latih_indobert.py` |
-| Bootstrap SK kappa | 1.000 ulangan, seed 20261124 | `uji fleiss kappa.ipynb` |
+| Bootstrap SK kappa | 1.000 ulangan, seed 42 | `uji fleiss kappa.ipynb` |
 | Seed Louvain | 1 | `konfig.py` |
 | Ambang graf proyeksi | ≥ 2 unggahan bersama | `konfig.py` |
 | Komentar tingkat 0 → pemilik unggahan | ya | `konfig.py` |
@@ -196,16 +205,16 @@ aman dan cepat:
    (beberapa detik). Hasil validasi tercetak di layar; keluarannya sama setiap
    kali dijalankan.
 3. **Kesepakatan pelabel** — di `uji fleiss kappa.ipynb`, jalankan semua sel
-   (± 1 menit); tunjukkan baris `TRIO FINAL` dan sel verifikasi rumus.
+   (± 10 detik); tunjukkan tabel Fleiss dua kelas dan sel verifikasi rumus.
 4. **Jaringan** — di `B_analisis.ipynb`, jalankan sel pembentukan graf (± 3 detik);
    untuk sel lain tunjukkan keluaran yang sudah tersimpan, karena betweenness
    eksak memakan beberapa menit.
 5. **Performa** — tunjukkan `hasil/indobert/laporan_indobert.txt`: waktu latih
-   5,5 menit, inferensi 13,2 detik untuk 2.421 teks, F1 makro 0,731.
+   2,8 menit, inferensi 5,8 detik untuk 1.215 teks uji, F1 makro 0,839.
 6. **Gephi** — buka hasil render jaringan balasan.
 
-`siapkan_label.py` sengaja menolak berjalan kalau lembar manual sudah diisi, jadi
-jangan dipakai untuk demo.
+`siapkan_label.py` tidak menimpa lembar manual yang sudah diisi. Split dan sampel
+validasi dibaca dari `pembagian.csv`, jadi hasilnya sama setiap kali dijalankan.
 
 ## 7. Kode lama
 
@@ -215,6 +224,9 @@ versi skrip dari `B_analisis`, `label_claude/`, `periksa_lembar.py`,
 mdhugol) tidak disertakan di folder ini. Folder `arsip/` yang dulu menyimpannya
 tidak ada di folder proyek maupun di repositori. Hasil akhir tidak memerlukan
 kode tersebut.
+
+`label_final/label_semua_model_*.csv` adalah label run lama untuk perbandingan
+prompt; tidak dibaca kode mana pun.
 
 Berkas `hasil/*.sebelum_label_final.csv` **jangan dihapus**: itu berkas dasar
 (ID utuh + kunci teks per baris) yang dibaca `gabung_label.py`.

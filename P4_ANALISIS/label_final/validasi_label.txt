@@ -1,33 +1,39 @@
-VALIDASI LABEL LLM TERHADAP LABEL MANUAL PENELITI
+VALIDASI LABEL LLM TERHADAP LABEL MANUAL
 ==================================================================
-Sampel: 150 teks acak dari data uji (tanpa teks seri), dilabel buta.
-Catatan: untuk 45 teks, peneliti melabeli ringkasan buatan AI, bukan
-teks asli; konteks yang dibaca di semua teks juga ringkasan. Karena itu
-angka dilaporkan untuk semua sampel dan untuk teks asli saja.
+Sampel: 150 teks acak dari data uji, dilabeli buta.
+Untuk 45 teks, peneliti membaca ringkasan buatan AI, bukan teks asli.
 
 SEMUA SAMPEL (n = 150)
-  label dibanding manual        akurasi  F1 makro    kappa
-  voting 3 LLM (label final)      0.680     0.696    0.494
-  gemma4:12b                      0.613     0.632    0.417
-  qwen3.5:9b                      0.673     0.665    0.462
-  gpt-oss:20b                     0.667     0.630    0.453
-  Matriks kekeliruan (baris = manual, kolom = voting 3 LLM):
-              negatif   netral  positif
-     negatif       43        1        0
-      netral       38       46        6
-     positif        2        1       13
+  1. Ada tidaknya sentimen: akurasi 0.720, F1 makro 0.718, kappa 0.441
+  baris = manual, kolom = LLM
+                  berpolaritas        netral
+    berpolaritas            47            13
+          netral            29            61
+  2. Arah sentimen pada teks yang berpolaritas menurut keduanya (n = 47)
+     label                     akurasi  F1 makro    kappa
+     voting 3 LLM                0.979     0.960    0.921
+     gemma4:12b                  0.979     0.960    0.921
+     qwen3.5:9b                  0.957     0.925    0.849
+     gpt-oss:20b                 0.936     0.881    0.762
+  baris = manual, kolom = voting 3 LLM
+                       negatif       positif
+         negatif            39             0
+         positif             1             7
 
 HANYA TEKS ASLI DIBACA (n = 105)
-  label dibanding manual        akurasi  F1 makro    kappa
-  voting 3 LLM (label final)      0.686     0.720    0.502
-  gemma4:12b                      0.610     0.636    0.411
-  qwen3.5:9b                      0.657     0.659    0.438
-  gpt-oss:20b                     0.657     0.623    0.438
-  Matriks kekeliruan (baris = manual, kolom = voting 3 LLM):
-              negatif   netral  positif
-     negatif       30        0        0
-      netral       29       33        4
-     positif        0        0        9
+  1. Ada tidaknya sentimen: akurasi 0.686, F1 makro 0.683, kappa 0.382
+  baris = manual, kolom = LLM
+                  berpolaritas        netral
+    berpolaritas            31             8
+          netral            25            41
+  2. Arah sentimen pada teks yang berpolaritas menurut keduanya (n = 31)
+     label                     akurasi  F1 makro    kappa
+     voting 3 LLM                1.000     1.000    1.000
+     gemma4:12b                  1.000     1.000    1.000
+     qwen3.5:9b                  0.968     0.945    0.890
+     gpt-oss:20b                 0.935     0.881    0.762
+  baris = manual, kolom = voting 3 LLM
+                       negatif       positif
+         negatif            26             0
+         positif             0             5
 
-Teks seri dilabel manual: 272 (teks asli dibaca: 224)
-  sebaran: negatif 24, netral 199, positif 49

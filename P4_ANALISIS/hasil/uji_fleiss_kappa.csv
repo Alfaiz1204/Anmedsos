@@ -1,0 +1,7 @@
+﻿skema,kelompok,n_teks,kappa,z,p,sepakat_bulat,tafsir,sk_bawah,sk_atas
+dua kelas,semua teks,6218,0.7831,106.9529,0.0,0.8992,kuat,0.7675,0.7984
+dua kelas,komentar dan balasan,5657,0.7649,99.652,0.0,0.898,kuat,0.7467,0.7819
+dua kelas,unggahan,561,0.8704,35.7077,0.0,0.9109,sangat kuat,0.8361,0.905
+tiga kelas (pembanding),semua teks,12081,0.5918,149.0464,0.0,0.6475,sedang,0.5816,0.6012
+tiga kelas (pembanding),komentar dan balasan,10665,0.5829,136.9719,0.0,0.6484,sedang,0.5718,0.5928
+tiga kelas (pembanding),unggahan,1416,0.6181,55.6289,0.0,0.6412,kuat,0.5905,0.6441

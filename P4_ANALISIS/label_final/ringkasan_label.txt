@@ -1,37 +1,36 @@
-RINGKASAN LABEL FINAL - voting 3 LLM (run v3)
+RINGKASAN LABEL SENTIMEN
 ================================================================
-Sumber      : D:\FAIZ\KULIAH\programming\SEMESTER 7\Analisis Media Sosial\Proyek\New folder\label_voting.csv
+Sumber      : D:\FAIZ\KULIAH\programming\SEMESTER 7\Analisis Media Sosial\Proyek\Anmedsos\label_llm_v3\label_voting.csv
 Prompt sha1 : d6339e5aced332a10b947807785bd0dacb38e66e
 Pengaturan  : {"seed": 42, "temperature": 0, "num_ctx": 4096, "maks_konteks_karakter": 300}
   gemma4:12b   Google   digest 6114515d63c1  11.9B Q4_K_M
   qwen3.5:9b   Alibaba  digest 56671c2ab938  9.0B Q4_K_M
   gpt-oss:20b  OpenAI   digest f38aa0c53da5  20.9B MXFP4
-Tidak dipakai dalam voting: qwen2.5:7b-instruct-q3_K_M, qwen2.5:latest
 
 Teks unik dilabeli : 12081
+Voting tiga kelas:
   sepakat_3    :   7823  (64.8%)
   mayoritas_2  :   3986  (33.0%)
   seri         :    272  (2.3%)
-Sebaran label voting (tanpa seri):
-  negatif  :   6480  (54.9%)
-  netral   :   3718  (31.5%)
-  positif  :   1611  (13.6%)
 
-Fleiss' kappa 3 model (teks unik) = 0.5918
-  Cohen gemma4:12b vs qwen3.5:9b = 0.6298
-  Cohen gemma4:12b vs gpt-oss:20b = 0.5568
-  Cohen qwen3.5:9b vs gpt-oss:20b = 0.5997
+Sentimen dua kelas (ketiga model berpolaritas):
+  berpolaritas :   6218  (51.5%)
+    negatif    :   5091  (81.9%)
+    positif    :   1127  (18.1%)
+    arah 3-0   : 5591, arah 2-1: 627
+  netral       :   5863  (48.5%)
 
-Dibanding kolom `sentimen` lama (voting 5 model):
-  label berubah     : 1135 teks
-  kini seri (manual): 272 teks
+Fleiss' kappa
+  dua kelas, teks berpolaritas (N = 6218) : 0.7831
+  tiga kelas, semua teks       (N = 12081) : 0.5918
+Cohen's kappa per pasangan     dua kelas   tiga kelas
+  gemma4:12b   vs qwen3.5:9b      0.8004       0.6298
+  gemma4:12b   vs gpt-oss:20b     0.7892       0.5568
+  qwen3.5:9b   vs gpt-oss:20b     0.7604       0.5997
 
 Pembagian data (StratifiedGroupKFold, 5 lipatan, seed 42):
-  strata = label voting (teks seri = strata sendiri)
-  kelompok = teks yang sama (huruf kecil, spasi dirapikan)
-  latih :  9660 teks (80.0%) | negatif 54.9%, netral 31.3%, positif 13.8% | seri 220
-  uji   :  2421 teks (20.0%) | negatif 54.9%, netral 32.1%, positif 13.0% | seri 52
-  teks yang muncul di latih DAN uji: 0 (harus 0)
+  latih :  9660 teks,  5003 berpolaritas (negatif 81.5%, positif 18.5%)
+  uji   :  2421 teks,  1215 berpolaritas (negatif 83.5%, positif 16.5%)
+  teks yang muncul di latih dan uji: 0
 
-Lembar label manual (lembar_label_manual.xlsx):
-  272 teks seri + 150 sampel validasi (acak dari data uji, tanpa teks seri) = 422 baris, diacak jadi satu, tanpa label model.
+Lembar label manual: 272 teks seri + 150 sampel validasi

@@ -1,4 +1,4 @@
-# Fungsi bersama untuk B_analisis.ipynb: data, graf, sentralitas, statistik.
+"""Fungsi untuk B_analisis.ipynb: data, graf, sentralitas, dan statistik."""
 
 import os
 from collections import Counter, defaultdict
@@ -11,7 +11,8 @@ from scipy import stats
 
 import konfig as K
 
-URUT_SENTIMEN = ["positif", "netral", "negatif"]
+POLAR = ["positif", "negatif"]
+DINILAI = POLAR + ["netral"]
 
 
 # ===== DATA =====
@@ -23,7 +24,6 @@ def aktor(baris):
 
 
 def muat_data():
-    """Pakai berkas bersentimen bila ada, kalau tidak hasil scraping mentah."""
     ada = os.path.exists(K.POSTS_SENTIMEN) and os.path.exists(K.REPLIES_SENTIMEN)
     p = pd.read_csv(K.POSTS_SENTIMEN if ada else K.FILE_POSTS, dtype=str).fillna("")
     r = pd.read_csv(K.REPLIES_SENTIMEN if ada else K.FILE_REPLIES, dtype=str).fillna("")
@@ -33,25 +33,35 @@ def muat_data():
     return p, r, ada
 
 
+def dominan(daftar):
+    """Sentimen dominan dari label berpolaritas; netral bila tidak ada sama sekali."""
+    c = Counter(s for s in daftar if s in POLAR)
+    if not c:
+        return "netral" if any(s == "netral" for s in daftar) else "tidak_dinilai"
+    if c["negatif"] == c["positif"]:
+        return "seimbang"
+    return "negatif" if c["negatif"] > c["positif"] else "positif"
+
+
 def rangkum_sentimen(daftar):
-    """Proporsi tiap label plus label dominan, dipakai sebagai atribut node."""
-    bersih = [s for s in daftar if s in URUT_SENTIMEN]
-    kosong = {"prop_" + u: 0.0 for u in URUT_SENTIMEN}
-    if not bersih:
-        return dict(n_teks=len(daftar), sentimen_dominan="tidak_dinilai", **kosong)
-    c = Counter(bersih)
-    prop = {"prop_" + u: round(c[u] / len(bersih), 4) for u in URUT_SENTIMEN}
-    return dict(n_teks=len(bersih), sentimen_dominan=c.most_common(1)[0][0], **prop)
+    dinilai = [s for s in daftar if s in DINILAI]
+    polar = [s for s in dinilai if s in POLAR]
+    c = Counter(polar)
+    prop = {"prop_" + u: round(c[u] / len(polar), 4) if polar else 0.0 for u in POLAR}
+    return dict(n_teks=len(dinilai), n_polar=len(polar),
+                sentimen_dominan=dominan(dinilai), **prop)
 
 
 # ===== GRAF =====
 def bangun_graf(posts, reps):
     """
-    Bentuk tiga graf sekaligus dan kembalikan (B, D, P, komunitas).
+    Kembalikan (B, D, P, komunitas).
 
-      B  bipartit  akun -> unggahan   : RQ1 dan RQ3
-      D  homogen   akun -> akun       : RQ4
-      P  homogen   akun -- akun       : pendukung RQ2
+      B  bipartit  akun -> unggahan   RQ1, RQ3
+      D  homogen   akun -> akun       RQ4
+      P  homogen   akun -- akun       proyeksi, pendukung RQ2
+
+    Semua akun tetap menjadi simpul, termasuk yang seluruh teksnya netral.
     """
     pemilik = dict(zip(posts["tweet_id"], posts["nama_akun"]))
     kategori = dict(zip(posts["tweet_id"], posts["keyword_group"]))
@@ -72,7 +82,6 @@ def bangun_graf(posts, reps):
         if a:
             teks_akun[a].append(b["sentimen"])
 
-    # bipartit: semua peserta percakapan, karena RQ3 menghitung akun pembalas unik
     B = nx.DiGraph()
     sisi_b = Counter()
     for b in baris:
@@ -92,7 +101,6 @@ def bangun_graf(posts, reps):
             B.nodes[s]["ViewCount"] = int(float(view.get(tid) or 0))
             B.nodes[s]["Sentimen"] = sent_post.get(tid, "") or "tidak_dinilai"
 
-    # homogen akun -> akun
     D = nx.DiGraph()
     sisi_d, sent_sisi = Counter(), defaultdict(list)
     for b in baris:
@@ -110,11 +118,8 @@ def bangun_graf(posts, reps):
         sisi_d[(sumber, tujuan)] += 1
         sent_sisi[(sumber, tujuan)].append(b["sentimen"])
     for (s, t), w in sisi_d.items():
-        dom = Counter([x for x in sent_sisi[(s, t)] if x in URUT_SENTIMEN])
-        D.add_edge(s, t, weight=w,
-                   Sentimen=dom.most_common(1)[0][0] if dom else "tidak_dinilai")
+        D.add_edge(s, t, weight=w, Sentimen=dominan(sent_sisi[(s, t)]))
 
-    # proyeksi ko-partisipasi
     peserta = defaultdict(set)
     for b in baris:
         a = aktor(b)
@@ -129,7 +134,6 @@ def bangun_graf(posts, reps):
         if w >= K.MIN_PROYEKSI:
             P.add_edge(a, b2, weight=w)
 
-    # komunitas Louvain pada versi tak berarah
     U = tak_berarah(D)
     komunitas = nx.community.louvain_communities(U, weight="weight", seed=K.SEED)
     peta = {n: i for i, g in enumerate(komunitas) for n in g}
@@ -143,13 +147,14 @@ def bangun_graf(posts, reps):
             G.nodes[n].update(rangkum_sentimen(teks_akun.get(n, [])))
             G.nodes[n]["Komunitas"] = peta.get(n, -1)
 
-    # Node unggahan diberi kolom yang sama supaya skema GEXF seragam.
+    # skema atribut GEXF harus seragam untuk kedua jenis simpul
     for n in list(B.nodes()):
         if B.nodes[n].get("Jenis") == "Unggahan":
             B.nodes[n]["n_teks"] = 0
+            B.nodes[n]["n_polar"] = 0
             B.nodes[n]["Komunitas"] = -1
             B.nodes[n]["sentimen_dominan"] = B.nodes[n].get("Sentimen", "")
-            for u in URUT_SENTIMEN:
+            for u in POLAR:
                 B.nodes[n]["prop_" + u] = 0.0
         else:
             B.nodes[n].setdefault("Kategori", "")
@@ -161,7 +166,7 @@ def bangun_graf(posts, reps):
 
 
 def tak_berarah(D):
-    """Gabungkan sisi dua arah menjadi satu sisi berbobot jumlah."""
+    """Sisi dua arah digabung menjadi satu sisi dengan bobot dijumlahkan."""
     U = nx.Graph()
     for s, t, d in D.edges(data=True):
         w = d.get("weight", 1)
@@ -185,14 +190,13 @@ def simpan_graf(B, D, P):
         gabung.append((s, t, "Projection", d["weight"], "Undirected", "No", ""))
     kolom = ["Source", "Target", "Dimensi", "Weight", "Direction", "Bipartite", "Sentimen"]
     df = pd.DataFrame(gabung, columns=kolom)
-    df.to_csv(os.path.join(K.HASIL, "edgelist_gabungan.csv"),
-              index=False, encoding="utf-8-sig")
+    df.to_csv(os.path.join(K.HASIL, "edgelist_gabungan.csv"), index=False,
+              encoding="utf-8-sig")
     return df
 
 
 # ===== SENTRALITAS =====
 def betweenness(G):
-    """Eksak bila dikonfigurasi begitu, kalau tidak sampling k simpul."""
     if K.BETWEENNESS_EKSAK:
         return nx.betweenness_centrality(G, weight=None, normalized=True)
     k = min(K.BETWEENNESS_K, G.number_of_nodes())
@@ -200,14 +204,7 @@ def betweenness(G):
 
 
 def eigenvector(G):
-    """
-    Dihitung hanya pada komponen raksasa.
-
-    Eigenvector centrality tidak terdefinisi dengan baik pada graf terpecah:
-    vektor eigen utamanya menumpuk pada satu komponen. NetworkX menolaknya
-    dengan AmbiguousSolution, jadi simpul di luar komponen raksasa diberi
-    nilai nol secara eksplisit.
-    """
+    """Dihitung pada komponen raksasa; simpul di luarnya bernilai nol."""
     if G.number_of_nodes() == 0:
         return {}
     S = G.subgraph(max(nx.connected_components(G), key=len))
@@ -219,14 +216,10 @@ def eigenvector(G):
 
 
 def hitung_sentralitas(D):
-    """
-    Derajat dibaca dari graf berarah karena "dibalas" dan "membalas" berbeda
-    arti. Betweenness, closeness, dan eigenvector dibaca dari graf tak berarah
-    karena ketiganya menafsirkan posisi sebagai jembatan dan jangkauan.
-    """
+    """Derajat dari graf berarah; betweenness, closeness, eigenvector dari tak berarah."""
     U = tak_berarah(D)
     bc = betweenness(U)
-    cc = nx.closeness_centrality(U, wf_improved=True)   # tetap terdefinisi walau terpecah
+    cc = nx.closeness_centrality(U, wf_improved=True)
     ec = eigenvector(U)
     pembagi = max(U.number_of_nodes() - 1, 1)
 
@@ -245,15 +238,15 @@ def hitung_sentralitas(D):
             "eigenvector": round(ec.get(n, 0.0), 6),
             "komunitas": a.get("Komunitas", -1),
             "n_teks": a.get("n_teks", 0),
+            "n_polar": a.get("n_polar", 0),
             "sentimen_dominan": a.get("sentimen_dominan", ""),
-            **{"prop_" + u: a.get("prop_" + u, 0.0) for u in URUT_SENTIMEN},
+            **{"prop_" + u: a.get("prop_" + u, 0.0) for u in POLAR},
         })
     return (pd.DataFrame(baris).sort_values("derajat_total", ascending=False)
             .reset_index(drop=True))
 
 
 def derajat_bipartit(B):
-    """Derajat node unggahan dan node akun, bahan jawaban RQ1."""
     pos, aku = [], []
     for n, a in B.nodes(data=True):
         if a.get("Jenis") == "Unggahan":
@@ -265,13 +258,14 @@ def derajat_bipartit(B):
         else:
             aku.append({"akun": n, "derajat": B.out_degree(n),
                         "sentimen_dominan": a.get("sentimen_dominan", "")})
-    urut = lambda d: d.sort_values("derajat", ascending=False).reset_index(drop=True)
+
+    def urut(d):
+        return d.sort_values("derajat", ascending=False).reset_index(drop=True)
     return urut(pd.DataFrame(pos)), urut(pd.DataFrame(aku))
 
 
 # ===== STATISTIK =====
 def gini(x):
-    """Ketimpangan sebaran. 0 = merata sempurna, 1 = terpusat pada satu simpul."""
     x = np.sort(np.asarray(x, dtype=float))
     n = len(x)
     if n == 0 or x.sum() == 0:
@@ -281,23 +275,16 @@ def gini(x):
 
 def metrik_proyeksi_unggahan(B, P):
     """
-    Ciri audiens tiap unggahan yang dibaca dari graf proyeksi.
+    Ciri audiens tiap unggahan dari graf proyeksi.
 
-    Tabel 1.1 menetapkan RQ2 memakai "Komentar DAN proyeksi akun", sedangkan
-    derajat dan betweenness saja hanya membaca graf komentar. Dua ukuran di
-    bawah mengisi sisi proyeksinya:
-
-      kerapatan_audiens  porsi pasangan peserta yang juga bertemu di unggahan
-                         lain. Tinggi berarti audiensnya kelompok yang sama
-                         yang berulang kali muncul bersama, bukan orang baru.
-      proyeksi_derajat   rata-rata derajat peserta pada graf proyeksi, yaitu
-                         seberapa terhubung audiensnya ke jaringan luas.
+      kerapatan_audiens  porsi pasangan peserta yang juga bertemu di unggahan lain
+      proyeksi_derajat   rata-rata derajat peserta pada graf proyeksi
     """
     baris = []
     for n, atr in B.nodes(data=True):
         if atr.get("Jenis") != "Unggahan":
             continue
-        peserta = [p for p in B.predecessors(n)]
+        peserta = list(B.predecessors(n))
         k = len(peserta)
         if k < 2:
             baris.append({"node": n, "kerapatan_audiens": 0.0, "proyeksi_derajat": 0.0})
@@ -314,21 +301,11 @@ def metrik_proyeksi_unggahan(B, P):
 
 def uji_powerlaw(x, x_min=1, n_boot=500, seed=None):
     """
-    Uji kecocokan distribusi pangkat mengikuti prosedur Clauset dkk. (2009).
+    Uji kecocokan distribusi pangkat (Clauset dkk., 2009).
 
-    Tabel 1.1 meminta "uji kecocokan distribusi power-law", bukan sekadar
-    dugaan eksponen. Prosedurnya: taksir alpha, hitung jarak KS terhadap model
-    terpasang, lalu bandingkan dengan jarak KS dari n_boot dataset sintetis
-    yang memang dibangkitkan dari model itu.
-
-    Nilai p di sini adalah porsi dataset sintetis yang jarak KS-nya LEBIH BESAR
-    daripada data asli. Tafsirannya terbalik dari uji biasa:
-        p >= 0,10  -> hipotesis distribusi pangkat TIDAK dapat ditolak
-        p <  0,10  -> data tidak cocok dengan distribusi pangkat
-
-    Pembangkitan sampel memakai hampiran kontinu yang dibulatkan, bukan
-    penarikan diskret eksak. Cukup untuk ukuran sampel di sini, tetapi sebut
-    sebagai hampiran di Bab III.
+    p adalah porsi sampel sintetis yang jarak KS-nya lebih besar dari data.
+    p >= 0,10 berarti hipotesis distribusi pangkat tidak dapat ditolak.
+    Sampel sintetis memakai hampiran kontinu yang dibulatkan.
     """
     rng = np.random.default_rng(K.SEED if seed is None else seed)
     x = np.asarray([v for v in x if v >= x_min], dtype=float)
@@ -348,7 +325,6 @@ def uji_powerlaw(x, x_min=1, n_boot=500, seed=None):
 
     alpha = taksir(x)
     ks = jarak_ks(x, alpha)
-
     lebih_buruk = 0
     for _ in range(n_boot):
         u = rng.random(n)
@@ -358,22 +334,12 @@ def uji_powerlaw(x, x_min=1, n_boot=500, seed=None):
             continue
         if jarak_ks(sintetis, taksir(sintetis)) >= ks:
             lebih_buruk += 1
-
     p = lebih_buruk / n_boot
     return dict(alpha=float(alpha), ks=ks, p=p, n=n, x_min=x_min, cocok=p >= 0.10)
 
 
 def jarak_global(S, maks_eksak=8000, k_sampel=1000, seed=None):
-    """
-    Jarak rata-rata dan diameter dari satu sapuan BFS.
-
-    Dihitung sekali jalan karena nx.average_shortest_path_length dan
-    nx.diameter masing-masing menyapu seluruh graf; memanggil keduanya berarti
-    mengerjakan pekerjaan yang sama dua kali.
-
-    Di atas maks_eksak simpul, sumber BFS diambil sampel. Jarak rata-rata jadi
-    taksiran dan diameter jadi batas bawah; keduanya ditandai pada hasilnya.
-    """
+    """Jarak rata-rata dan diameter dari satu sapuan BFS; disampel bila graf besar."""
     simpul = list(S.nodes())
     eksak = len(simpul) <= maks_eksak
     if not eksak:
@@ -382,25 +348,16 @@ def jarak_global(S, maks_eksak=8000, k_sampel=1000, seed=None):
 
     total, cacah, diameter = 0, 0, 0
     for sumber in simpul:
-        panjang = nx.single_source_shortest_path_length(S, sumber)
-        for tujuan, d in panjang.items():
+        for tujuan, d in nx.single_source_shortest_path_length(S, sumber).items():
             if tujuan != sumber:
                 total += d
                 cacah += 1
-                if d > diameter:
-                    diameter = d
+                diameter = max(diameter, d)
     return {"jarak_rata2": total / cacah if cacah else float("nan"),
             "diameter": diameter, "eksak": eksak, "sumber_dipakai": len(simpul)}
 
 
 def properti_global(D, komunitas=None, hitung_jarak=True):
-    """
-    Properti struktural global, bahan Tabel 1 Bab IV.
-
-    Bab II 2.2 menyebut properti ini "menjadi dasar karakterisasi jaringan
-    sebelum analisis tingkat node", jadi angkanya harus ada sebelum sentralitas
-    dibahas.
-    """
     U = tak_berarah(D)
     komp = sorted(nx.connected_components(U), key=len, reverse=True)
     raksasa = U.subgraph(komp[0]) if komp else U
@@ -420,10 +377,8 @@ def properti_global(D, komunitas=None, hitung_jarak=True):
         hasil["asortativitas_derajat"] = nx.degree_assortativity_coefficient(U)
     except Exception:
         hasil["asortativitas_derajat"] = float("nan")
-
     if hitung_jarak:
         hasil.update(jarak_global(raksasa))
-
     if komunitas is not None:
         hasil["jumlah_komunitas"] = len(komunitas)
         hasil["modularitas_Q"] = nx.community.modularity(U, komunitas, weight="weight")
@@ -431,13 +386,7 @@ def properti_global(D, komunitas=None, hitung_jarak=True):
 
 
 def indeks_ei(U, peta_komunitas):
-    """
-    Indeks E-I: (sisi antar-kelompok - sisi dalam-kelompok) / total sisi.
-
-    Bernilai -1 bila seluruh relasi terjadi di dalam komunitas dan +1 bila
-    seluruhnya antar-komunitas. Dipakai sebagai salah satu pembeda tipologi
-    Himelboim: kerumunan terpolarisasi cenderung mendekati -1.
-    """
+    """(sisi antar-komunitas - sisi dalam-komunitas) / total sisi, dari -1 sampai +1."""
     dalam = luar = 0
     for a, b in U.edges():
         if peta_komunitas.get(a, -1) == peta_komunitas.get(b, -2):
@@ -450,19 +399,11 @@ def indeks_ei(U, peta_komunitas):
 
 
 def metrik_tipologi(D, sent, n_akun_dataset=None):
-    """
-    Metrik pembeda tipologi jaringan Himelboim dkk. (2017).
-
-    Bab II 2.5 menyatakan tipologi ini dipakai sebagai kerangka penafsiran,
-    jadi angkanya perlu dihitung. Fungsi ini TIDAK memutuskan tipenya; ia
-    menyajikan pembeda dan satu dugaan beralasan. Penetapan akhirnya tetap
-    tafsiran peneliti dan harus diargumentasikan di Bab IV.
-    """
+    """Metrik pembeda tipologi Himelboim dkk. (2017) dan satu dugaan tipe."""
     U = tak_berarah(D)
     peta = dict(zip(sent["akun"], sent["komunitas"]))
     derajat = dict(U.degree())
     n = max(len(derajat), 1)
-
     masuk = sorted((D.in_degree(x) for x in D.nodes()), reverse=True)
     total_masuk = sum(masuk) or 1
 
@@ -478,26 +419,20 @@ def metrik_tipologi(D, sent, n_akun_dataset=None):
     if n_akun_dataset:
         m["porsi_terisolasi"] = max(n_akun_dataset - D.number_of_nodes(), 0) / n_akun_dataset
 
-    # Dugaan beralasan, bukan klasifikasi otomatis.
     if m["pangsa_derajat_masuk_teratas"] > 0.25 and m["resiprositas"] < 0.25:
-        dugaan = ("Broadcast Network — satu akun menyerap sebagian besar derajat masuk "
-                  "sementara relasi timbal baliknya rendah, pola hub-and-spoke")
+        dugaan = ("Broadcast Network: satu akun menyerap sebagian besar derajat masuk "
+                  "dengan resiprositas rendah (hub-and-spoke)")
     elif m["resiprositas"] > 0.4 and m["porsi_berderajat_1"] < 0.4:
-        dugaan = "Tight Crowd — relasi timbal balik tinggi dan sedikit simpul pinggiran"
+        dugaan = "Tight Crowd: resiprositas tinggi dan sedikit simpul pinggiran"
     elif m["indeks_EI"] < -0.5 and m.get("jumlah_komunitas", 99) <= 3:
-        dugaan = "Polarized Crowd — relasi menumpuk di dalam sedikit kelompok terpisah"
+        dugaan = "Polarized Crowd: relasi menumpuk di dalam sedikit kelompok terpisah"
     else:
-        dugaan = ("Community Clusters — banyak kelompok berukuran sedang tanpa satu "
-                  "pusat tunggal yang mutlak")
+        dugaan = "Community Clusters: banyak kelompok sedang tanpa satu pusat mutlak"
     return m, dugaan
 
 
 def dunn(kelompok, nama):
-    """
-    Uji lanjutan Dunn dengan koreksi Bonferroni, dipakai setelah Kruskal-Wallis
-    signifikan. Peringkat dihitung pada gabungan seluruh kelompok sesuai
-    prosedur aslinya, bukan per pasangan.
-    """
+    """Uji lanjut Dunn dengan koreksi Bonferroni dan koreksi angka kembar."""
     semua = np.concatenate(kelompok)
     peringkat = stats.rankdata(semua)
     N = len(semua)
@@ -508,7 +443,6 @@ def dunn(kelompok, nama):
         ukuran.append(len(g))
         potong += len(g)
 
-    # Koreksi angka kembar: tanpa ini nilai p terlalu kecil bila banyak nilai sama.
     _, cacah = np.unique(semua, return_counts=True)
     sigma2 = N * (N + 1) / 12.0 - np.sum(cacah ** 3 - cacah) / (12.0 * (N - 1))
 

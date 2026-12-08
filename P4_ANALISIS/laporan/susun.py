@@ -10,18 +10,15 @@ from pathlib import Path
 import docx
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from alat import Penyusun  # noqa: E402
-from isi_indobert import INDOBERT  # noqa: E402
-from isi_tipe_aktor import TIPE_AKTOR  # noqa: E402
+from alat import Penyusun
+from isi_indobert import INDOBERT
+from isi_tipe_aktor import TIPE_AKTOR
 
-# folder akar proyek (berisi README.md, P3_X/, P4_ANALISIS/), tidak bergantung
-# pada letak folder di komputer
 PROYEK = Path(__file__).resolve().parents[2]
 TEMPLATE = PROYEK / 'Proyek Anmedsos.docx'
 KELUAR = PROYEK / 'FinalProject_Anmedsos_kelompok 8_2026Ganjil_Bab I-V.docx'
 GAMBAR = Path(__file__).resolve().parent / 'gambar'
-# Gambar 4.1 hasil ekspor Gephi (lihat P4_ANALISIS/README.md bagian Gephi);
-# selama belum ada, versi matplotlib dipakai dan penanda [[...]] dipertahankan
+# bila ekspor Gephi belum ada, gambar matplotlib yang dipakai
 GAMBAR_GEPHI = GAMBAR / 'gambar2_jaringan_balasan_gephi.png'
 TA = TIPE_AKTOR
 if TA is None:
@@ -30,7 +27,7 @@ if TA is None:
 
 dok = docx.Document(str(TEMPLATE))
 # margin template berupa pecahan twip; dibulatkan agar terbaca python-docx
-from docx.oxml.ns import qn  # noqa: E402
+from docx.oxml.ns import qn
 for sect in dok.element.body.iter(qn('w:pgMar')):
     for k, v in list(sect.attrib.items()):
         if '.' in v:
@@ -489,15 +486,15 @@ if TA is None:
 else:
     S.isi('Hasil klasifikasi tipe aktor pada 50 akun dengan derajat tertinggi '
           'disajikan pada Tabel 4.8. Pangsa derajat masuk dihitung terhadap seluruh '
-          'derajat masuk 50 akun tersebut, dan komposisi sentimen adalah rata-rata '
-          'proporsi per akun.')
+          'derajat masuk 50 akun tersebut. Komposisi sentimen adalah rata-rata '
+          'proporsi teks negatif dan positif per akun, dihitung dari teks berpolaritas.')
     S.tabel('Tabel 4.8 Rekap Tipe Aktor pada 50 Akun Paling Sentral',
             ['Tipe aktor', 'Jumlah akun', 'Pangsa derajat masuk (persen)',
-             'Median derajat', 'Median betweenness', 'Positif (persen)',
-             'Netral (persen)', 'Negatif (persen)'],
+             'Median derajat', 'Median betweenness', 'Negatif (persen)',
+             'Positif (persen)'],
             TA['baris_tabel'],
-            [2.9, 1.5, 1.9, 1.7, 2.6, 1.8, 1.8, 1.8],
-            rata=['left'] + ['center'] * 7)
+            [3.2, 1.6, 2.2, 1.8, 2.6, 2.3, 2.3],
+            rata=['left'] + ['center'] * 6)
     if TA['t_n'] == TA['t_d']:
         kal = ('Tipe %s memiliki jumlah akun terbanyak (%d akun) dan menerima %s '
                'persen derajat masuk.' % (TA['t_n'], TA['n_n'], TA['pangsa_d']))
@@ -525,8 +522,8 @@ else:
               % (daftar(U4['tipe']), U4['H'], U4['df'], U4['p'],
                  'berbeda signifikan' if U4['beda'] else 'tidak berbeda signifikan'))
     kal = ('Di antara tipe dengan paling sedikit tiga akun, porsi konten negatif '
-           'tertinggi terdapat pada %s (%s persen), dan porsi netral tertinggi terdapat '
-           'pada %s (%s persen).' % (TA['t_neg'], TA['neg'], TA['t_net'], TA['net']))
+           'tertinggi terdapat pada %s (%s persen), dan porsi positif tertinggi terdapat '
+           'pada %s (%s persen).' % (TA['t_neg'], TA['neg'], TA['t_pos'], TA['pos']))
     if TA['kecil']:
         kal += (' Tipe dengan kurang dari tiga akun (%s) dibaca secara deskriptif.'
                 % daftar(TA['kecil']))
@@ -682,7 +679,7 @@ S.butir('3.', 'Memperluas relasi ke *retweet* dan kutipan, serta menambahkan det
         'akun yang diperkuat secara artifisial.')
 
 # ===== DAFTAR PUSTAKA =====
-from pustaka import DAFTAR  # noqa: E402
+from pustaka import DAFTAR
 
 S.par('h1', 'DAFTAR PUSTAKA', halaman_baru=True)
 for entri in DAFTAR:

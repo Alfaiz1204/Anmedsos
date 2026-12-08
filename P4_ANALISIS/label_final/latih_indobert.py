@@ -1,22 +1,16 @@
-"""Langkah 5c: fine-tune IndoBERT pada label final, bandingkan dengan model siap pakai.
+"""Fine-tune IndoBERT dua kelas (negatif/positif) dan bandingkan dengan model siap pakai.
 
-  Model latih   : indobenchmark/indobert-base-p1 (Bab III 3.1.2.5)
-  Pembanding    : mdhugol/indonesia-bert-sentiment-classification tanpa latih
-                  ulang (Bab III 3.2.7), memakai pemetaan label di konfig.py
-  Data          : label_final.csv -> split latih (80%) dan uji (20%) yang sudah
-                  ditetapkan di siapkan_label.py (berstrata, dikelompokkan per
-                  teks, seed 42)
-  Masukan model : pasangan (TEKS, KONTEKS) -- sama dengan yang dibaca LLM saat
-                  pelabelan. Pembanding mdhugol hanya menerima TEKS.
-  Tanpa pemilihan epoch pada data uji: jumlah epoch tetap, model terakhir dipakai.
+Model latih  : indobenchmark/indobert-base-p1, masukan pasangan (teks, konteks)
+Pembanding   : mdhugol/indonesia-bert-sentiment-classification tanpa latih ulang;
+               keluaran netralnya diabaikan sehingga memilih negatif atau positif
+Data         : teks berpolaritas dari label_final.csv, split latih/uji tetap
+Epoch tetap; data uji tidak dipakai untuk memilih model.
 
-Keluaran (../hasil/indobert/):
-  laporan_indobert.txt   metrik pada data uji (vs label final) dan pada 150 sampel
-                         validasi (vs label manual), waktu latih dan inferensi
-  prediksi_uji.csv       prediksi kedua model per teks uji
-  model/                 bobot model hasil fine-tune (untuk demo / dipakai ulang)
+Keluaran di ../hasil/indobert/: laporan_indobert.txt, prediksi_uji.csv, model/
+
+    python P4_ANALISIS/label_final/latih_indobert.py
+    INDOBERT_CEPAT=1 python ...   (256 teks, 1 epoch, untuk mencoba jalur kode)
 """
-import math
 import os
 import random
 import sys
@@ -25,21 +19,21 @@ from pathlib import Path
 
 FOLDER = Path(__file__).resolve().parent
 sys.path.insert(0, str(FOLDER.parent))
-import konfig as K  # noqa: E402  -- wajib sebelum transformers (USE_TF=0)
+import konfig as K  # harus sebelum transformers
 
-import numpy as np  # noqa: E402
-import pandas as pd  # noqa: E402
-import torch  # noqa: E402
-from sklearn.metrics import (accuracy_score, classification_report,  # noqa: E402
+import numpy as np
+import pandas as pd
+import torch
+from sklearn.metrics import (accuracy_score, classification_report,
                              cohen_kappa_score, confusion_matrix, f1_score)
-from torch.utils.data import DataLoader, Dataset  # noqa: E402
-from transformers import (AutoModelForSequenceClassification,  # noqa: E402
+from torch.utils.data import DataLoader, Dataset
+from transformers import (AutoModelForSequenceClassification,
                           AutoTokenizer, DataCollatorWithPadding,
                           get_linear_schedule_with_warmup)
 
 MODEL_LATIH = 'indobenchmark/indobert-base-p1'
 MODEL_PEMBANDING = 'mdhugol/indonesia-bert-sentiment-classification'
-KATEGORI = ['negatif', 'netral', 'positif']
+KATEGORI = ['negatif', 'positif']
 SEED = 42
 EPOCH = 3
 LAJU_BELAJAR = 2e-5
@@ -49,8 +43,6 @@ PEMANASAN = 0.1
 PELURUHAN = 0.01
 
 KELUAR = FOLDER.parent / 'hasil' / 'indobert'
-
-# INDOBERT_CEPAT=1 -> uji jalur kode saja: 256 teks, 1 epoch, keluaran terpisah.
 CEPAT = os.environ.get('INDOBERT_CEPAT') == '1'
 if CEPAT:
     EPOCH = 1
@@ -65,11 +57,11 @@ def tetapkan_seed(seed):
 
 
 class Teks(Dataset):
-    def __init__(self, frame, tokenizer, pakai_konteks=True, dengan_label=True):
+    def __init__(self, frame, tokenizer, pakai_konteks=True, kolom_label='sentimen'):
         self.teks = frame['teks'].tolist()
         self.konteks = frame['konteks'].tolist()
-        self.label = ([KATEGORI.index(v) for v in frame['label_final']]
-                      if dengan_label else None)
+        self.label = ([KATEGORI.index(v) for v in frame[kolom_label]]
+                      if kolom_label else None)
         self.tok = tokenizer
         self.pakai_konteks = pakai_konteks
 
@@ -77,7 +69,7 @@ class Teks(Dataset):
         return len(self.teks)
 
     def __getitem__(self, i):
-        kedua = self.konteks[i] if (self.pakai_konteks and self.konteks[i].strip()) else None
+        kedua = self.konteks[i] if self.pakai_konteks and self.konteks[i].strip() else None
         isi = self.tok(self.teks[i], kedua, truncation='longest_first',
                        max_length=PANJANG_MAKS)
         if self.label is not None:
@@ -86,24 +78,24 @@ class Teks(Dataset):
 
 
 def ukur(benar, tebak):
-    return {'akurasi': accuracy_score(benar, tebak),
-            'f1_makro': f1_score(benar, tebak, labels=KATEGORI, average='macro',
-                                 zero_division=0),
-            'kappa': cohen_kappa_score(benar, tebak, labels=KATEGORI)}
+    return (accuracy_score(benar, tebak),
+            f1_score(benar, tebak, labels=KATEGORI, average='macro', zero_division=0),
+            cohen_kappa_score(benar, tebak, labels=KATEGORI))
 
 
 @torch.no_grad()
-def prediksi(model, loader, perangkat, peta=None):
+def prediksi(model, loader, perangkat, indeks=None):
+    """indeks: posisi logit negatif dan positif bila model punya kelas lain."""
     model.eval()
     keluar = []
     for batch in loader:
         batch = {k: v.to(perangkat) for k, v in batch.items() if k != 'labels'}
         with torch.autocast('cuda', enabled=perangkat.type == 'cuda'):
-            logit = model(**batch).logits
+            logit = model(**batch).logits.float()
+        if indeks is not None:
+            logit = logit[:, indeks]
         keluar.extend(logit.argmax(-1).tolist())
-    if peta is None:
-        return [KATEGORI[i] for i in keluar]
-    return [peta[i] for i in keluar]
+    return [KATEGORI[i] for i in keluar]
 
 
 def latih(latih_df, perangkat, catat):
@@ -129,13 +121,12 @@ def latih(latih_df, perangkat, catat):
     ]
     optim = torch.optim.AdamW(kelompok, lr=LAJU_BELAJAR)
     jadwal = get_linear_schedule_with_warmup(optim, int(PEMANASAN * langkah), langkah)
-    skala = torch.cuda.amp.GradScaler(enabled=perangkat.type == 'cuda')
+    skala = torch.amp.GradScaler('cuda', enabled=perangkat.type == 'cuda')
 
     mulai = time.time()
     for ep in range(1, EPOCH + 1):
         model.train()
-        total, n = 0.0, 0
-        t0 = time.time()
+        total, n, t0 = 0.0, 0, time.time()
         for batch in loader:
             batch = {k: v.to(perangkat) for k, v in batch.items()}
             optim.zero_grad(set_to_none=True)
@@ -151,8 +142,7 @@ def latih(latih_df, perangkat, catat):
             n += 1
         catat('  epoch %d/%d  loss latih %.4f  (%.0f detik)'
               % (ep, EPOCH, total / n, time.time() - t0))
-    lama = time.time() - mulai
-    return model, tok, pengumpul, lama
+    return model, tok, pengumpul, time.time() - mulai
 
 
 def main():
@@ -160,14 +150,14 @@ def main():
     KELUAR.mkdir(parents=True, exist_ok=True)
     perangkat = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     data = pd.read_csv(FOLDER / 'label_final.csv', dtype=str, keep_default_na=False)
-    manual = pd.read_csv(FOLDER / 'label_manual_final.csv', dtype=str,
-                         keep_default_na=False)
-    latih_df = data[data['split'] == 'latih'].reset_index(drop=True)
-    uji_df = data[data['split'] == 'uji'].reset_index(drop=True)
+    polar = data[data['sentimen'].isin(KATEGORI)]
+    latih_df = polar[polar['split'] == 'latih'].reset_index(drop=True)
+    uji_df = polar[polar['split'] == 'uji'].reset_index(drop=True)
     if CEPAT:
         latih_df = latih_df.sample(256, random_state=SEED).reset_index(drop=True)
         uji_df = uji_df.sample(256, random_state=SEED).reset_index(drop=True)
-    val = manual[manual['tujuan'] == 'validasi'].merge(data, on='kunci')
+    val = data[(data['tujuan'] == 'validasi')
+               & data['label_manual'].isin(KATEGORI)].reset_index(drop=True)
 
     baris = []
 
@@ -175,19 +165,17 @@ def main():
         print(teks, flush=True)
         baris.append(teks)
 
-    catat('FINE-TUNE INDOBERT DAN PEMBANDING SIAP PAKAI')
+    catat('FINE-TUNE INDOBERT DUA KELAS DAN PEMBANDING SIAP PAKAI')
     catat('=' * 66)
     catat('Perangkat   : %s' % (torch.cuda.get_device_name(0)
                                 if perangkat.type == 'cuda' else 'CPU'))
-    catat('Data        : latih %d teks, uji %d teks, validasi manual %d teks'
+    catat('Data        : latih %d, uji %d, validasi manual berpolaritas %d'
           % (len(latih_df), len(uji_df), len(val)))
     catat('Sebaran latih: ' + ', '.join(
-        '%s %.1f%%' % (k, 100.0 * (latih_df['label_final'] == k).mean()) for k in KATEGORI))
-    catat('Model latih : %s, masukan (teks, konteks)' % MODEL_LATIH)
-    catat('Parameter   : epoch %d, lr %.0e, batch %d, panjang maks %d, '
-          'warmup %.0f%%, weight decay %.2f, fp16, seed %d'
-          % (EPOCH, LAJU_BELAJAR, BATCH, PANJANG_MAKS, 100 * PEMANASAN,
-             PELURUHAN, SEED))
+        '%s %.1f%%' % (k, 100.0 * (latih_df['sentimen'] == k).mean()) for k in KATEGORI))
+    catat('Parameter   : epoch %d, lr %.0e, batch %d, panjang maks %d, warmup %.0f%%, '
+          'weight decay %.2f, fp16, seed %d'
+          % (EPOCH, LAJU_BELAJAR, BATCH, PANJANG_MAKS, 100 * PEMANASAN, PELURUHAN, SEED))
     catat('')
     catat('Melatih...')
     model, tok, pengumpul, lama_latih = latih(latih_df, perangkat, catat)
@@ -196,45 +184,45 @@ def main():
     tok.save_pretrained(KELUAR / 'model')
 
     t0 = time.time()
-    uji_loader = DataLoader(Teks(uji_df, tok), batch_size=64, collate_fn=pengumpul)
-    uji_df['pred_finetune'] = prediksi(model, uji_loader, perangkat)
+    uji_df['pred_finetune'] = prediksi(
+        model, DataLoader(Teks(uji_df, tok), batch_size=64, collate_fn=pengumpul),
+        perangkat)
     lama_inferensi = time.time() - t0
-    val_loader = DataLoader(Teks(val, tok, dengan_label=False), batch_size=64,
-                            collate_fn=pengumpul)
-    val['pred_finetune'] = prediksi(model, val_loader, perangkat)
+    val['pred_finetune'] = prediksi(
+        model, DataLoader(Teks(val, tok, kolom_label=None), batch_size=64,
+                          collate_fn=pengumpul), perangkat)
     del model
     torch.cuda.empty_cache()
 
-    # pembanding siap pakai: hanya teks, label generik dipetakan lewat konfig
     tok_b = AutoTokenizer.from_pretrained(MODEL_PEMBANDING, local_files_only=True)
     model_b = AutoModelForSequenceClassification.from_pretrained(
         MODEL_PEMBANDING, local_files_only=True).to(perangkat)
-    peta = {i: K.PETA_LABEL[nama] for i, nama in model_b.config.id2label.items()}
+    nama_b = {K.PETA_LABEL[n]: i for i, n in model_b.config.id2label.items()}
+    indeks = [nama_b[k] for k in KATEGORI]
     kumpul_b = DataCollatorWithPadding(tok_b)
     uji_df['pred_mdhugol'] = prediksi(
         model_b, DataLoader(Teks(uji_df, tok_b, pakai_konteks=False), batch_size=64,
-                            collate_fn=kumpul_b), perangkat, peta)
+                            collate_fn=kumpul_b), perangkat, indeks)
     val['pred_mdhugol'] = prediksi(
-        model_b, DataLoader(Teks(val, tok_b, pakai_konteks=False, dengan_label=False),
-                            batch_size=64, collate_fn=kumpul_b), perangkat, peta)
+        model_b, DataLoader(Teks(val, tok_b, pakai_konteks=False, kolom_label=None),
+                            batch_size=64, collate_fn=kumpul_b), perangkat, indeks)
 
     catat('')
     catat('Waktu inferensi fine-tune pada %d teks uji: %.1f detik'
           % (len(uji_df), lama_inferensi))
     catat('')
     for judul, frame, acuan in (
-            ('DATA UJI vs label final (voting 3 LLM + seri manual)', uji_df, 'label_final'),
-            ('VALIDASI 150 vs label manual peneliti', val, 'label_manual'),
-            ('VALIDASI, hanya teks asli dibaca, vs label manual',
-             val[val['teks_asli_dibaca'] == 'True'], 'label_manual')):
+            ('DATA UJI vs label voting', uji_df, 'sentimen'),
+            ('VALIDASI vs label manual', val, 'label_manual'),
+            ('VALIDASI, hanya teks asli dibaca', val[val['teks_asli_dibaca'] == 'True'],
+             'label_manual')):
         catat('%s (n = %d)' % (judul, len(frame)))
         catat('  %-34s %8s %9s %8s' % ('model', 'akurasi', 'F1 makro', 'kappa'))
         for nama, kol in (('IndoBERT fine-tune', 'pred_finetune'),
-                          ('mdhugol siap pakai (pembanding)', 'pred_mdhugol')):
-            h = ukur(frame[acuan], frame[kol])
-            catat('  %-34s %8.3f %9.3f %8.3f' % (nama, h['akurasi'],
-                                                  h['f1_makro'], h['kappa']))
-        if acuan == 'label_final':
+                          ('mdhugol siap pakai', 'pred_mdhugol')):
+            a, f, k = ukur(frame[acuan], frame[kol])
+            catat('  %-34s %8.3f %9.3f %8.3f' % (nama, a, f, k))
+        if acuan == 'sentimen':
             catat('')
             catat('  Rincian per kelas, IndoBERT fine-tune:')
             for b in classification_report(frame[acuan], frame['pred_finetune'],
@@ -242,17 +230,16 @@ def main():
                                            zero_division=0).splitlines():
                 catat('    ' + b)
             cm = confusion_matrix(frame[acuan], frame['pred_finetune'], labels=KATEGORI)
-            catat('  Matriks kekeliruan fine-tune (baris = label final, kolom = prediksi):')
+            catat('  Matriks kekeliruan (baris = label voting, kolom = prediksi):')
             catat('  %10s' % '' + ''.join('%9s' % k for k in KATEGORI))
             for k, isi in zip(KATEGORI, cm):
                 catat('  %10s' % k + ''.join('%9d' % v for v in isi))
         catat('')
 
-    uji_df[['kunci', 'jenis', 'teks', 'konteks', 'label_final', 'sumber_label',
+    uji_df[['kunci', 'jenis', 'teks', 'konteks', 'sentimen',
             'pred_finetune', 'pred_mdhugol']].to_csv(
         KELUAR / 'prediksi_uji.csv', index=False, encoding='utf-8-sig')
-    (KELUAR / 'laporan_indobert.txt').write_text('\n'.join(baris) + '\n',
-                                                encoding='utf-8')
+    (KELUAR / 'laporan_indobert.txt').write_text('\n'.join(baris) + '\n', encoding='utf-8')
     print('Tersimpan di', KELUAR)
 
 
