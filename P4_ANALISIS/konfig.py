@@ -29,7 +29,7 @@ PETA_LABEL = {
 }
 
 SEED = 1                         # Louvain dan tata letak gambar
-MIN_PROYEKSI = 2                 # ambang 1 menghasilkan 328.891 sisi proyeksi
+MIN_PROYEKSI = 2                 # ambang 1 menghasilkan 485.831 sisi proyeksi
 SISI_KOMENTAR_KE_PEMILIK = True  # komentar tingkat 0 menjadi sisi ke pemilik unggahan
 BUANG_LINGKAR_DIRI = True
 

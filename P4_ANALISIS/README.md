@@ -20,12 +20,11 @@ sentralitas, uji statistik, gambar, dan penyusunan laporan Bab I–V.
 | 5 | Uji Fleiss' kappa | jalankan `uji fleiss kappa.ipynb` | ± 10 detik | `hasil/uji_fleiss_kappa.xlsx` | — |
 | 6 | Fine-tune IndoBERT + pembanding | `python P4_ANALISIS/label_final/latih_indobert.py` | ± 4 menit (GPU 6 GB) | `hasil/indobert/` | — |
 | 7 | Graf, sentralitas, statistik, gambar | jalankan `B_analisis.ipynb` | ± 11 menit | `hasil/*.gexf`, tabel, gambar 1–5 | — |
-| 8 | Tipe aktor 50 akun teratas | `tipe_aktor/tipe_aktor.py buat`, isi lembar, lalu `gabung`, ulangi langkah 7 | ± 30 menit | `hasil/peringkat_top50.csv`, `hasil/rekap_tipe_aktor.csv`, `tipe_aktor/catatan_klasifikasi.csv` | **ya**: lembar sudah berisi bukti profil 6 Des 2026; peneliti memeriksa tiap baris dan mengisi `diperiksa = ya` |
 | 9 | Gambar 4.1 dengan Gephi | `python P4_ANALISIS/laporan/siapkan_gephi.py`, lalu ekspor di Gephi (bagian 1a) | ± 2 menit + 5 menit | `hasil/graf_balasan_gephi.gexf`, `laporan/gambar/gambar2_jaringan_balasan_gephi.png` | **ya** (ekspor PNG) |
 | 10 | Laporan Bab I–V | `python P4_ANALISIS/laporan/susun.py` | detik | `../FinalProject_Anmedsos_kelompok 8_2026Ganjil_Bab I-V.docx` | — |
 
 Jalankan semua perintah dari folder akar proyek (folder yang berisi `README.md`,
-`P3_X/`, dan `P4_ANALISIS/`). Langkah 2–8 memakai lingkungan analisis, langkah 0,
+`P3_X/`, dan `P4_ANALISIS/`). Langkah 2–7 memakai lingkungan analisis, langkah 0,
 9, dan 10 memakai lingkungan alat (bagian 2).
 
 **Skema sentimen dua kelas.** Sebuah teks diberi sentimen negatif atau positif
@@ -34,9 +33,6 @@ lain bernilai `netral` dan tidak ikut analisis sentimen (proporsi, uji RQ4,
 IndoBERT). Akun dan relasi dari teks netral tetap ada di semua graf, sehingga
 tetap dihitung dalam sentralitas, komunitas Louvain, dan tipologi jaringan.
 
-`susun.py` mengisi bagian tipe aktor di Bab III, IV, dan V secara otomatis dari
-`hasil/peringkat_top50.csv` setelah `tipe_aktor.py gabung` menyalin 50 akun yang
-sudah diperiksa. Selama belum lengkap, penanda kuning `[[...]]` dipertahankan.
 Gambar 4.1 memakai `laporan/gambar/gambar2_jaringan_balasan_gephi.png` bila berkas
 itu ada; bila belum ada, versi matplotlib dipakai.
 
@@ -134,8 +130,7 @@ P4_ANALISIS/
 ├── B_analisis.ipynb          RQ1–RQ4: graf, sentralitas, uji statistik, gambar 1–5
 ├── uji fleiss kappa.ipynb    kesepakatan antar-LLM (dua kelas; tiga kelas sebagai pembanding)
 ├── label_final/              label final, validasi, fine-tune IndoBERT
-├── tipe_aktor/               klasifikasi tipe aktor 50 akun teratas (RQ4)
-├── laporan/                  penyusun laporan Bab I–V dari template, isi_tipe_aktor.py,
+├── laporan/                  penyusun laporan Bab I–V dari template,
 │                             siapkan_gephi.py (GEXF siap render Gephi)
 ├── hasil/                    semua keluaran (tabel, graf GEXF, gambar, model)
 └── requirements*.txt
@@ -192,7 +187,7 @@ Semua ada di `konfig.py` atau di bagian atas skrip masing-masing.
 | Ambang graf proyeksi | ≥ 2 unggahan bersama | `konfig.py` |
 | Komentar tingkat 0 → pemilik unggahan | ya | `konfig.py` |
 | Betweenness | eksak | `konfig.py` |
-| Akun diklasifikasi tipe aktor | 50 | `konfig.py` |
+| Aktor sentral | 50 akun dengan derajat total tertinggi | `konfig.py` |
 | Taraf signifikansi | 0,05 | `konfig.py` |
 
 ## 6. Panduan demo presentasi (± 5 menit)

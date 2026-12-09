@@ -34,9 +34,6 @@ python P4_ANALISIS/label_final/gabung_label.py
 python P4_ANALISIS/label_final/latih_indobert.py
 #   lalu jalankan notebook P4_ANALISIS/uji fleiss kappa.ipynb dan B_analisis.ipynb
 
-# tipe aktor (RQ4): isi kolom diperiksa di lembar, lalu
-python P4_ANALISIS/tipe_aktor/tipe_aktor.py gabung
-
 # lingkungan alat (Python 3.10+)
 python P4_ANALISIS/laporan/siapkan_gephi.py   # GEXF siap render untuk Gambar 4.1
 #   ekspor PNG dari Gephi, lihat P4_ANALISIS/README.md bagian 1a

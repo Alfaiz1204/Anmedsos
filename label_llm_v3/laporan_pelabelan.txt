@@ -1,3 +1,8 @@
+CATATAN: laporan ini adalah rekap awal run v3 dengan lima model. Angka hasil voting
+dan label akhir di bawah tidak sama dengan label final penelitian dan tidak dipakai
+di laporan. Ringkasan label final ada di P4_ANALISIS/label_final/ringkasan_label.txt.
+Model yang dipakai dalam voting hanya gemma4:12b, qwen3.5:9b, dan gpt-oss:20b.
+
 LAPORAN PELABELAN SENTIMEN 3 LLM
 Dibuat: 2026-11-22T06:05:16
 
