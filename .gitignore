@@ -1,25 +1,27 @@
 # Kredensial akun X: setara kata sandi, jangan pernah di-commit
-P3_X/cookies.json
+1_pengumpulan_data/cookies.json
 
 # Cache scraping (dapat dibuat ulang, berisi data mentah)
-P3_X/.cache_x/
+1_pengumpulan_data/.cache_x/
+
+# Data mentah hasil scraping (berisi nama akun dan isi cuitan); tidak dibagikan
+data_mentah/*.csv
+
+# Jejak pelabelan LLM dan teks lengkap (berisi isi cuitan); tidak dibagikan
+2_pelabelan_sentimen/label_llm_v3/*.jsonl
+2_pelabelan_sentimen/label_llm_v3/unit_teks.csv
+2_pelabelan_sentimen/label_llm_v3/label_voting.csv
+2_pelabelan_sentimen/label_llm_v3/seri_manual.csv
+2_pelabelan_sentimen/label_final/label_semua_model_*.csv
+
+# Label final per baris (berisi isi cuitan); dibuat ulang oleh gabung_label.py
+hasil/posts_sentimen.csv
+hasil/replies_sentimen.csv
+hasil/replies_sentimen.sebelum_label_final.csv
 
 # Bobot model IndoBERT (± 500 MB, melebihi batas 100 MB GitHub);
-# dibuat ulang dengan P4_ANALISIS/label_final/latih_indobert.py
-P4_ANALISIS/hasil/indobert/model/
-
-# Data mentah dan teks lengkap hasil scraping (berisi nama akun dan isi cuitan);
-# tidak dibagikan, sama seperti paket source code yang dikumpulkan
-x_saham_posts_3months.csv
-x_saham_replies_3months.csv
-label_llm_v3/*.jsonl
-label_llm_v3/unit_teks.csv
-label_llm_v3/label_voting.csv
-label_llm_v3/seri_manual.csv
-P4_ANALISIS/hasil/posts_sentimen.csv
-P4_ANALISIS/hasil/replies_sentimen.csv
-P4_ANALISIS/hasil/replies_sentimen.sebelum_label_final.csv
-P4_ANALISIS/label_final/label_semua_model_*.csv
+# dibuat ulang dengan 2_pelabelan_sentimen/label_final/latih_indobert.py
+hasil/indobert/model/
 
 # Berkas sementara Office, Python, dan Jupyter
 ~$*

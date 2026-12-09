@@ -14,7 +14,7 @@ Keluaran:
 
 Lembar yang sudah diisi tidak pernah ditimpa.
 
-    python P4_ANALISIS/label_final/siapkan_label.py
+    python 2_pelabelan_sentimen/label_final/siapkan_label.py
 """
 import json
 from collections import Counter
@@ -26,7 +26,7 @@ import pandas as pd
 
 FOLDER = Path(__file__).resolve().parent
 PROYEK = FOLDER.parent.parent
-SUMBER = PROYEK / 'label_llm_v3'
+SUMBER = FOLDER.parent / 'label_llm_v3'
 
 MODEL = ['gemma4_12b', 'qwen3_5_9b', 'gpt_oss_20b']
 TAG = {'gemma4_12b': 'gemma4:12b', 'qwen3_5_9b': 'qwen3.5:9b',

@@ -9,12 +9,15 @@ os.environ.setdefault("USE_FLAX", "0")
 os.environ.setdefault("USE_JAX", "0")
 os.environ.setdefault("TRANSFORMERS_NO_ADVISORY_WARNINGS", "1")
 
-FOLDER = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(FOLDER)
-HASIL = os.path.join(FOLDER, "hasil")
+FOLDER = os.path.dirname(os.path.abspath(__file__))   # 3_analisis_jaringan/
+ROOT = os.path.dirname(FOLDER)                         # folder akar proyek
+HASIL = os.path.join(ROOT, "hasil")
+GAMBAR = os.path.join(HASIL, "gambar")
+DATA_MENTAH = os.path.join(ROOT, "data_mentah")
+LABEL_FINAL = os.path.join(ROOT, "2_pelabelan_sentimen", "label_final")
 
-FILE_POSTS = os.path.join(ROOT, "x_saham_posts_3months.csv")
-FILE_REPLIES = os.path.join(ROOT, "x_saham_replies_3months.csv")
+FILE_POSTS = os.path.join(DATA_MENTAH, "x_saham_posts_3months.csv")
+FILE_REPLIES = os.path.join(DATA_MENTAH, "x_saham_replies_3months.csv")
 POSTS_SENTIMEN = os.path.join(HASIL, "posts_sentimen.csv")
 REPLIES_SENTIMEN = os.path.join(HASIL, "replies_sentimen.csv")
 
@@ -35,7 +38,7 @@ BUANG_LINGKAR_DIRI = True
 
 BETWEENNESS_EKSAK = True
 BETWEENNESS_K = 500              # jumlah sampel simpul bila tidak eksak
-TOP_AKTOR = 50
+TOP_AKTOR = 50                   # 70,7% derajat masuk; frekuensi harapan khi-kuadrat >= 5
 
 # 44,7% baris balasan ada di unggahan akun ini; sentralitas juga dihitung tanpanya
 AKUN_DOMINAN = "@LambeSahamjja"
@@ -46,7 +49,7 @@ KATEGORI = ["Emiten_Bluechip", "Emiten_Volatil", "Makro_Pasar",
 
 
 def siapkan_folder():
-    os.makedirs(HASIL, exist_ok=True)
+    os.makedirs(GAMBAR, exist_ok=True)
     return HASIL
 
 

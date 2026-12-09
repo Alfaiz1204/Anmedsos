@@ -1,10 +1,9 @@
 # Lingkungan alat bantu (Python 3.10+; yang dipakai: Miniconda base, Python 3.13.9).
-# Dipakai oleh: P3_X/scrape_x_saham.py, P4_ANALISIS/laporan/susun.py, dan
-# P4_ANALISIS/laporan/siapkan_gephi.py.
+# Digunakan oleh: 1_pengumpulan_data/scrape_x_saham.py dan
+# 3_analisis_jaringan/siapkan_gephi.py.
 # twikit di sini adalah fork "twifork" yang tetap di-import sebagai twikit:
 #   pip install "twifork[impersonate]"
 twikit==2.4.0
-python-docx==1.2.0
 pillow==12.1.1
 pandas
 openpyxl

@@ -8,7 +8,7 @@ Epoch tetap; data uji tidak dipakai untuk memilih model.
 
 Keluaran di ../hasil/indobert/: laporan_indobert.txt, prediksi_uji.csv, model/
 
-    python P4_ANALISIS/label_final/latih_indobert.py
+    python 2_pelabelan_sentimen/label_final/latih_indobert.py
     INDOBERT_CEPAT=1 python ...   (256 teks, 1 epoch, untuk mencoba jalur kode)
 """
 import os
@@ -18,7 +18,7 @@ import time
 from pathlib import Path
 
 FOLDER = Path(__file__).resolve().parent
-sys.path.insert(0, str(FOLDER.parent))
+sys.path.insert(0, str(FOLDER.parent.parent / '3_analisis_jaringan'))
 import konfig as K  # harus sebelum transformers
 
 import numpy as np
@@ -42,7 +42,7 @@ PANJANG_MAKS = 256
 PEMANASAN = 0.1
 PELURUHAN = 0.01
 
-KELUAR = FOLDER.parent / 'hasil' / 'indobert'
+KELUAR = FOLDER.parent.parent / 'hasil' / 'indobert'
 CEPAT = os.environ.get('INDOBERT_CEPAT') == '1'
 if CEPAT:
     EPOCH = 1

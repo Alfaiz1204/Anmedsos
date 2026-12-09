@@ -1,4 +1,4 @@
-# Scraper percakapan saham di X (twikit + cookie). Cara pakai: P3_X/README.md.
+# Scraper percakapan saham di X (twikit + cookie). Cara pakai: 1_pengumpulan_data/README.md.
 
 import asyncio
 import csv
@@ -27,8 +27,9 @@ ROOT = os.path.dirname(FOLDER)
 CACHE = os.path.join(FOLDER, ".cache_x")
 
 FILE_COOKIE = os.path.join(FOLDER, "cookies.json")
-FILE_POSTS = os.path.join(ROOT, "x_saham_posts_3months.csv")
-FILE_REPLIES = os.path.join(ROOT, "x_saham_replies_3months.csv")
+DATA_MENTAH = os.path.join(ROOT, "data_mentah")
+FILE_POSTS = os.path.join(DATA_MENTAH, "x_saham_posts_3months.csv")
+FILE_REPLIES = os.path.join(DATA_MENTAH, "x_saham_replies_3months.csv")
 
 RENTANG_HARI = 90
 BAHASA = ""  # "" = tanpa filter: deteksi bahasa X sering salah pada cuitan pendek
@@ -157,6 +158,7 @@ def daftar_mention(teks):
 
 
 def tulis_csv(path, baris, kolom):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=kolom, extrasaction="ignore")
         w.writeheader()

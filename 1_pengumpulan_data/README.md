@@ -1,8 +1,8 @@
-# P3_X — Scraping percakapan saham di X
+# 1_pengumpulan_data: scraping percakapan saham di X
 
 Mengambil unggahan bertema saham dan seluruh pohon balasannya dari X, lalu
-menyimpannya sebagai dua CSV data mentah di folder akar proyek. Semua analisis
-sesudahnya ada di `P4_ANALISIS/`.
+menyimpannya sebagai dua CSV di folder `data_mentah/`. Tahap sesudahnya ada di
+`2_pelabelan_sentimen/` dan `3_analisis_jaringan/`.
 
 ## Persiapan
 
@@ -16,7 +16,7 @@ lewat cookie.
 
 Ambil cookie dari browser yang sudah login ke x.com: DevTools → Application →
 Cookies → `https://x.com`, salin nilai `auth_token` dan `ct0`, lalu simpan
-sebagai `P3_X/cookies.json` (contoh format: `cookies.json.example`):
+sebagai `1_pengumpulan_data/cookies.json` (contoh format: `cookies.json.example`):
 
 ```json
 { "auth_token": "xxxxxxxx", "ct0": "yyyyyyyy" }
@@ -27,11 +27,11 @@ Cookie setara kredensial akun penuh: jangan dibagikan atau dikumpulkan.
 ## Menjalankan
 
 ```bash
-python P3_X/scrape_x_saham.py
-# -> x_saham_posts_3months.csv, x_saham_replies_3months.csv (di folder akar proyek)
+python 1_pengumpulan_data/scrape_x_saham.py
+# -> data_mentah/x_saham_posts_3months.csv, data_mentah/x_saham_replies_3months.csv
 ```
 
-Kemajuan disimpan di `P3_X/.cache_x/replies.jsonl`. Kalau proses terputus karena
+Kemajuan disimpan di `1_pengumpulan_data/.cache_x/replies.jsonl`. Kalau proses terputus karena
 rate limit atau koneksi, jalankan ulang; unggahan yang sudah selesai dilewati.
 Hapus folder itu untuk mulai dari nol.
 
@@ -58,7 +58,7 @@ Semua ada di bagian KONFIGURASI `scrape_x_saham.py`.
 |---|---|---|
 | `RENTANG_HARI` | 90 | jendela waktu pencarian |
 | `BAHASA` | `""` | tanpa filter bahasa; deteksi bahasa X sering salah pada cuitan pendek |
-| `MIN_BALASAN_CARI` | 0 | `min_replies:` tidak dipakai; unggahan tanpa balasan tetap dicatat |
+| `MIN_BALASAN_CARI` | 0 | `min_replies:` tidak digunakan; unggahan tanpa balasan tetap dicatat |
 | `POST_PER_KEYWORD` | 40 | target unggahan per kata kunci |
 | `MAKS_KEDALAMAN` | 3 | kedalaman pohon balasan |
 | `JEDA` | 5–9 detik | jeda acak antar permintaan; di bawah ~4 detik X memutus koneksi |
@@ -73,4 +73,4 @@ Semua ada di bagian KONFIGURASI `scrape_x_saham.py`.
 ## Risiko
 
 Pustaka tidak resmi mengakses X lewat endpoint internal, sehingga akun yang
-dipakai bisa dibatasi. Pakai akun sekunder dan jangan menurunkan `JEDA`.
+digunakan bisa dibatasi. Gunakan akun sekunder dan jangan menurunkan `JEDA`.

@@ -10,7 +10,7 @@ Keluaran:
   validasi_label.txt            (salinan di ../hasil/validasi_laporan.txt)
   ../hasil/posts_sentimen.csv, ../hasil/replies_sentimen.csv
 
-    python P4_ANALISIS/label_final/gabung_label.py
+    python 2_pelabelan_sentimen/label_final/gabung_label.py
 """
 import sys
 from pathlib import Path
@@ -23,12 +23,12 @@ FOLDER = Path(__file__).resolve().parent
 sys.path.insert(0, str(FOLDER))
 import siapkan_label as S
 
-HASIL = FOLDER.parent / 'hasil'
+HASIL = S.PROYEK / 'hasil'
 POLAR = S.POLAR
 KOLOM_LABEL = ['label_' + m for m in S.MODEL]
 KOLOM_KUNCI = ['kunci_llm', 'jenis_teks', 'teks_dinilai', 'konteks_dinilai']
-MENTAH = {'posts_sentimen.csv': S.PROYEK / 'x_saham_posts_3months.csv',
-          'replies_sentimen.csv': S.PROYEK / 'x_saham_replies_3months.csv'}
+MENTAH = {'posts_sentimen.csv': S.PROYEK / 'data_mentah' / 'x_saham_posts_3months.csv',
+          'replies_sentimen.csv': S.PROYEK / 'data_mentah' / 'x_saham_replies_3months.csv'}
 
 
 def rapi(teks):
